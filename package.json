@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "TMPDIR=/tmp nuxt dev",
-    "build": "nuxt build",
+    "build": "npm run generate",
     "generate": "nuxt generate && printf \"\" > dist/_redirects",
     "preview": "npx wrangler dev",
     "assets": "node scripts/generate-assets.mjs",

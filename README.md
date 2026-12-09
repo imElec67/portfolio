@@ -21,7 +21,7 @@ npm run dev          # http://localhost:3000
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server with hot reload |
-| `npm run generate` | Production build into `dist/` (static HTML + `_headers`) |
+| `npm run generate` | Production build into `dist/` (static HTML + `_headers`) — `npm run build` does the same |
 | `npm run preview` | Runs the Worker locally with Wrangler, exactly like production (static site + `/api/contact`) |
 | `npm run assets` | Regenerates the favicons, the Open Graph image and the compressed hero (`scripts/generate-assets.mjs`) |
 
