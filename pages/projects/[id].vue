@@ -40,12 +40,7 @@
 
           <div v-if="screenshots.length" class="detail-section">
             <h2>Screenshots</h2>
-            <div class="screenshot-grid">
-              <figure v-for="shot in screenshots" :key="shot.file" class="screenshot">
-                <img :src="shot.src" :alt="shot.label" width="1600" height="1000" loading="lazy" decoding="async" />
-                <figcaption>{{ shot.label }}</figcaption>
-              </figure>
-            </div>
+            <ScreenshotGallery :shots="screenshots" />
           </div>
         </div>
       </div>
