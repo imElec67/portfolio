@@ -856,10 +856,6 @@ section {
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
-
 .reveal.reveal-visible {
   opacity: 1;
   transform: translateY(0);
@@ -949,10 +945,6 @@ section {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .particle {
-    display: none;
   }
 
   * {

@@ -39,7 +39,6 @@ portfolio/
 │   └── contact.vue          # contact form (Turnstile) + direct links
 ├── components/
 │   ├── ProjectCard.vue      # card used in the projects grid
-│   ├── Particles.vue        # animated background
 │   └── projects/*.vue       # long-form content of each project
 ├── composables/
 │   ├── usePageSeo.js        # title, description, canonical, Open Graph, Twitter per page

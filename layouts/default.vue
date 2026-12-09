@@ -1,7 +1,6 @@
 <template>
   <div class="layout-wrapper">
     <a href="#main" class="skip-link">Skip to content</a>
-    <Particles />
     <div class="nav-overlay" :class="{ open: menuOpen }" aria-hidden="true" @click="menuOpen = false" />
     <header class="site-header">
       <nav aria-label="Main">
