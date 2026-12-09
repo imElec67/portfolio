@@ -95,7 +95,6 @@ Prerequisite: the domain is on Cloudflare.
 
 | Variable | Type | Value |
 |---|---|---|
-| `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | build variable | Turnstile site key |
 | `NUXT_PUBLIC_SITE_URL` | build variable | `https://your-domain` (no trailing slash) |
 | `TURNSTILE_SECRET_KEY` | secret | Turnstile secret key |
 | `CF_EMAIL_API_TOKEN` | secret | API token with the email sending permission |
@@ -104,7 +103,8 @@ Prerequisite: the domain is on Cloudflare.
 | `CONTACT_FROM` | variable | sender on the onboarded domain, e.g. `contact@your-domain` |
 
 "Build variable" rows go in *Settings → Build → Variables and secrets* (read by `npm run generate`); the others are
-runtime variables of the Worker (*Settings → Variables and Secrets*). Redeploy after adding variables. Locally, the Turnstile **test** site key is used (it always passes).
+runtime variables of the Worker (*Settings → Variables and Secrets*). Redeploy after adding variables. The Turnstile site key is public and set in `nuxt.config.ts` (`runtimeConfig.public.turnstileSiteKey`);
+on localhost the real widget may refuse to load: build with `NUXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` to use Cloudflare's test key.
 To test the function end to end:
 
 ```bash

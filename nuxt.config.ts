@@ -22,11 +22,12 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      // TODO: confirm the real domain. Override with NUXT_PUBLIC_SITE_URL, no trailing slash.
+      // Override with NUXT_PUBLIC_SITE_URL, no trailing slash.
       siteUrl: 'https://mariusledig.com',
-      // Cloudflare Turnstile site key (public). Override with NUXT_PUBLIC_TURNSTILE_SITE_KEY.
-      // The default is Cloudflare's test key, which always passes.
-      turnstileSiteKey: '1x00000000000000000000AA',
+      // Cloudflare Turnstile site key: public by design (it ends up in the HTML).
+      // Override with NUXT_PUBLIC_TURNSTILE_SITE_KEY, e.g. Cloudflare's always-pass
+      // test key 1x00000000000000000000AA for local tests of the Worker.
+      turnstileSiteKey: '0x4AAAAAAGny1MCNBJFSA5Us',
       projectImages: listProjectImages()
     }
   },
