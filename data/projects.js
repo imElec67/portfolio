@@ -117,6 +117,10 @@ export const projects = [
     description:
       'In the sneaker and collectibles world, the best deals last minutes. I wrote monitors that each watch a shop or marketplace day and night and alert Discord the moment a new product, restock or underpriced listing appears. They power the Proxcop and Pokecop alerts, and the team controls them from MonitorManager.',
     screenshots: [
+      { file: 'architecture.webp', label: 'How the monitors fit together' },
+      { file: 'loop.webp', label: 'What a monitor does, every few seconds' },
+      { file: 'code.webp', label: 'Excerpt of the Shopify monitor' },
+      { file: 'terminal.webp', label: 'Automated tests of the Shopify monitor' },
       { file: 'discord-drop.webp', label: 'Discord alert for a new product' },
       { file: 'discord-restock.webp', label: 'Discord alert for a restock' },
       { file: 'discord-listing.webp', label: 'Discord alert for a marketplace listing' }
