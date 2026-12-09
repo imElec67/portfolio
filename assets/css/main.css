@@ -35,6 +35,7 @@ body,
   --border-color: rgba(220, 38, 38, 0.3);
   --border-light: rgba(251, 191, 36, 0.2);
   
+  --shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.5);
   --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 8px 32px 0 rgba(220, 38, 38, 0.3);
   --shadow-xl: 0 20px 60px 0 rgba(0, 0, 0, 0.8);
@@ -159,7 +160,7 @@ p {
 }
 
 /* Header & Navigation - Chinese Dojo Style */
-header {
+.site-header {
   background: var(--bg-card);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -171,7 +172,7 @@ header {
   box-shadow: var(--shadow-glass);
 }
 
-nav {
+.site-header nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -498,19 +499,20 @@ section {
   max-width: 70ch;
 }
 
-.resume-item ul {
+.resume-list {
   list-style: none;
   padding-left: 0;
+  margin-top: 1rem;
 }
 
-.resume-item li {
+.resume-list li {
   color: var(--text-secondary);
   padding: 0.5rem 0;
   padding-left: 1.5rem;
   position: relative;
 }
 
-.resume-item li::before {
+.resume-list li::before {
   content: '◆';
   position: absolute;
   left: 0;
@@ -524,7 +526,8 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1rem;
+  list-style: none;
+  padding: 0;
 }
 
 .skill-tag {
@@ -570,7 +573,8 @@ section {
 }
 
 .project-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
   color: inherit;
   background: var(--bg-card);
@@ -644,6 +648,7 @@ section {
 
 .card-year {
   position: absolute;
+  z-index: 2;
   top: 12px;
   right: 14px;
   font-family: 'Montserrat', sans-serif;
@@ -657,12 +662,60 @@ section {
 }
 
 .project-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
   padding: 1.75rem;
 }
 
-.project-card h3 {
+.project-card-title {
+  display: block;
   margin-bottom: 0.75rem;
   font-size: clamp(1.25rem, 3vw, 1.5rem);
+  background: none;
+  color: var(--text-color);
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+
+.project-card-title::after {
+  display: none;
+}
+
+/* Stretched link: the whole card is clickable, the "Visit" link stays on top */
+.project-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card-link:focus-visible {
+  outline: none;
+}
+
+.project-card:focus-within {
+  border-color: var(--secondary-color);
+}
+
+.project-card-visit {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.25rem;
+}
+
+.project-card-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .project-card p {
@@ -676,6 +729,9 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .tech-tag {
@@ -695,89 +751,6 @@ section {
   background-color: var(--bg-hover);
   color: var(--primary-color);
   border-color: var(--primary-color);
-}
-
-/* Project Detail - Glassmorphism */
-.project-detail {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.project-detail-header {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.project-detail-header .emoji {
-  font-size: 6rem;
-  margin-bottom: 1.5rem;
-  display: inline-block;
-}
-
-.project-detail-header h1 {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  margin-bottom: 1rem;
-}
-
-.project-detail-content {
-  background: var(--bg-card);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  padding: 3rem;
-  border-radius: 8px;
-  box-shadow: var(--shadow-lg);
-  border: 2px solid var(--border-color);
-  position: relative;
-  overflow: hidden;
-}
-
-.project-detail-content::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--gradient-primary);
-}
-
-.project-detail-content h2 {
-  margin: 2rem 0 1rem;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-}
-
-.project-detail-content h2:first-child {
-  margin-top: 0;
-}
-
-.project-detail-content p {
-  margin-bottom: 1.5rem;
-  max-width: 70ch;
-}
-
-.project-url {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  color: var(--primary-color);
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.3s;
-}
-
-.project-url:hover {
-  color: var(--secondary-color);
-  gap: 0.75rem;
-}
-
-.project-url::after {
-  content: '→';
-  transition: transform 0.3s;
-}
-
-.project-url:hover::after {
-  transform: translateX(4px);
 }
 
 /* Contact Section - Glassmorphism */
@@ -876,36 +849,9 @@ section {
   min-height: 150px;
 }
 
-.social-links {
-  display: flex;
-  gap: 1.5rem;
-  justify-content: center;
-  margin-top: 2rem;
-}
-
-.social-links a {
-  color: var(--text-secondary);
-  font-size: 1.25rem;
-  text-decoration: none;
-  transition: all 0.3s;
-  padding: 0.75rem 1.25rem;
-  border-radius: 16px;
-  background: var(--bg-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border-color);
-}
-
-.social-links a:hover {
-  color: var(--primary-color);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-  border-color: var(--primary-color);
-  background: var(--bg-hover);
-}
 
 /* Footer - Chinese Dojo Style */
-footer {
+.site-footer {
   background: var(--bg-card);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -919,6 +865,12 @@ footer {
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
@@ -938,10 +890,6 @@ footer {
 
   .resume-item {
     padding: 1.5rem;
-  }
-
-  .project-detail-content {
-    padding: 2rem;
   }
 
   .contact-form {
@@ -1061,4 +1009,110 @@ footer {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* ============================================================
+   Shared page utilities
+   ============================================================ */
+.page-section {
+  padding: 4rem 0;
+}
+
+.page-intro {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  margin-bottom: 2.5rem;
+  max-width: 70ch;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: var(--primary-color);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 3px;
+}
+
+.inline-link {
+  color: var(--secondary-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: var(--primary-glow);
+}
+
+.resume-meta {
+  color: var(--text-light);
+}
+
+.resume-item .resume-paragraph {
+  margin-top: 0.5rem;
+}
+
+.btn-small {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.8rem;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.breadcrumb a {
+  color: var(--secondary-color);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--primary-glow);
+}
+
+.error-page {
+  text-align: center;
+}
+
+.error-page .page-intro {
+  margin: 0 auto 2rem;
+}
+
+.error-code {
+  font-family: 'Bungee', sans-serif;
+  font-size: clamp(4rem, 15vw, 8rem);
+  line-height: 1;
+  color: var(--primary-color);
+  opacity: 0.35;
 }

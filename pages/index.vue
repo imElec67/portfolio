@@ -2,11 +2,11 @@
   <div>
     <section class="hero" :style="{ backgroundImage: `url(${landscapeImage})` }">
       <div class="container">
+        <h1>Marius Ledig</h1>
         <div class="hero-badge">
-          <span class="hero-badge-dot"></span>
+          <span class="hero-badge-dot" aria-hidden="true"></span>
           Open to opportunities
         </div>
-        <h1>Marius Ledig</h1>
         <p>Full Stack Developer &amp; Entrepreneur</p>
         <p class="hero-subtitle">Strasbourg, France &bull; {{ age }} years old</p>
         <div class="hero-buttons">
@@ -15,7 +15,7 @@
         </div>
         <div class="hero-scroll-cue" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
-            <path d="M7 10l5 5 5-5"/>
+            <path d="M7 10l5 5 5-5" />
           </svg>
         </div>
       </div>
@@ -31,13 +31,14 @@
                 <p>
                   Full stack developer and entrepreneur with a Master 2 degree from Epitech.
                   Specialized in building modern web applications and managing complete digital ecosystems.
-                  Passionate about creating efficient, scalable solutions from frontend to backend.
+                  Passionate about creating efficient, scalable solutions from frontend to backend —
+                  <NuxtLink to="/projects" class="inline-link">see what I've built</NuxtLink>.
                 </p>
               </div>
               <div class="about-me-image">
                 <img
                   :src="myselfImage"
-                  alt="Marius Ledig, Full Stack Developer"
+                  alt="Portrait of Marius Ledig"
                   width="200"
                   height="200"
                   loading="eager"
@@ -48,65 +49,72 @@
 
           <div class="resume-item reveal">
             <h2>Skills</h2>
-
-            <div class="skills-group-label">Core Stack</div>
-            <div class="skills-grid" style="margin-bottom: 1.25rem;">
-              <span class="skill-tag featured">Node.js</span>
-              <span class="skill-tag featured">Vue.js</span>
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">React Native</span>
-              <span class="skill-tag">Flutter</span>
-            </div>
-
-            <div class="skills-group-label">Languages</div>
-            <div class="skills-grid" style="margin-bottom: 1.25rem;">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">Go</span>
-              <span class="skill-tag">C</span>
-              <span class="skill-tag">C++</span>
-            </div>
-
-            <div class="skills-group-label">Database</div>
-            <div class="skills-grid">
-              <span class="skill-tag featured">MongoDB</span>
+            <div v-for="group in skillGroups" :key="group.label" class="skills-group">
+              <h3 class="skills-group-label">{{ group.label }}</h3>
+              <ul class="skills-grid">
+                <li
+                  v-for="skill in group.skills"
+                  :key="skill.name"
+                  :class="['skill-tag', { featured: skill.featured }]"
+                >
+                  {{ skill.name }}
+                </li>
+              </ul>
             </div>
           </div>
 
           <div class="resume-item reveal">
             <h2>Experience</h2>
             <h3>Founder &amp; Full Stack Developer — Affluence Store</h3>
-            <p style="color: var(--text-light); margin-bottom: 1rem;">Present</p>
+            <p class="resume-meta">Present</p>
             <p>
-              Owner and developer of affluencestore.fr, a clothing e-commerce platform and a clothing store in Strasbourg, France.
+              Owner and developer of
+              <a href="https://affluencestore.fr" target="_blank" rel="noopener" class="inline-link">affluencestore.fr</a>,
+              a clothing e-commerce platform and a clothing store in Strasbourg, France.
               Designed and developed the entire ecosystem including:
             </p>
-            <ul style="margin-top: 1rem;">
-              <li>Customer-facing e-commerce website</li>
-              <li>Administrative dashboard for business management</li>
+            <ul class="resume-list">
+              <li>
+                Customer-facing
+                <NuxtLink to="/projects/affluence-website" class="inline-link">e-commerce website</NuxtLink>
+              </li>
+              <li>
+                Administrative
+                <NuxtLink to="/projects/affluence-dashboard" class="inline-link">dashboard for business management</NuxtLink>
+              </li>
               <li>Stock management system</li>
               <li>Seller platform integration</li>
             </ul>
-            <p style="margin-top: 1rem;">
+            <p class="resume-paragraph">
               Built using modern web technologies with focus on scalability, user experience, and business efficiency.
             </p>
+            <p class="resume-paragraph">
+              Alongside the store, I built the alert network behind the
+              <NuxtLink to="/projects/proxcop" class="inline-link">Proxcop</NuxtLink> and
+              <NuxtLink to="/projects/pokecop" class="inline-link">Pokecop</NuxtLink> communities: a
+              <NuxtLink to="/projects/monitors" class="inline-link">multi-language monitoring fleet</NuxtLink>
+              and its <NuxtLink to="/projects/monitor-manager" class="inline-link">admin panel</NuxtLink>.
+            </p>
+            <NuxtLink to="/projects" class="visit-link resume-cta">See all projects →</NuxtLink>
           </div>
 
           <div class="resume-item reveal">
             <h2>Education</h2>
             <h3>Master 2 — Epitech</h3>
-            <p style="color: var(--text-light);">5 years program (Grande École)</p>
-            <p style="margin-top: 0.5rem;">
-              <strong>Years 1–2:</strong> Mastery of fundamental programming languages (C, C++) forming the essential foundation for software engineering, AI, and cybersecurity careers.
+            <p class="resume-meta">5 years program (Grande École)</p>
+            <p v-for="step in educationSteps" :key="step.years" class="resume-paragraph">
+              <strong>{{ step.years }}:</strong> {{ step.text }}
             </p>
-            <p style="margin-top: 0.5rem;">
-              <strong>Year 3:</strong> Expanded learning to additional languages and technologies including Python, web security, mobile development, and frontend frameworks. Initiated the Innovation Project, a 3-year ambitious technical project.
-            </p>
-            <p style="margin-top: 0.5rem;">
-              <strong>Year 4:</strong> International academic exchange at one of Epitech's European campuses or partner universities worldwide. Focused on app development and full stack applications.
-            </p>
-            <p style="margin-top: 0.5rem;">
-              <strong>Year 5:</strong> Professionalization at Epitech Paris campus. Comprehensive curriculum covering backend development (Python, Node.js, Go), frontend frameworks (Vue, React), mobile development (React Native, Flutter), and MongoDB.
-            </p>
+
+            <!-- TODO: replace with the full EIP details (name, team, problem solved, stack, results). -->
+            <div class="eip-block">
+              <h4 class="eip-title">EIP — Epitech Innovative Project</h4>
+              <p>
+                Epitech's flagship end-of-studies project: a three-year team project, from year 3 to year 5,
+                taking an innovative product from the initial idea to a real launch — market research,
+                prototyping, development, user testing and go-to-market.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -115,34 +123,119 @@
 </template>
 
 <script setup>
-import landscapeImage from '~/assets/images/landscape.png'
+import landscapeImage from '~/assets/images/landscape.webp'
 import myselfImage from '~/assets/images/myself.jpeg'
+import { site } from '~/data/site.js'
 
-const calculateAge = (birthDate) => {
-  const birth = new Date(birthDate)
+const BIRTH_DATE = new Date('1999-05-14')
+
+const computeAge = () => {
   const today = new Date()
-  let age = today.getFullYear() - birth.getFullYear()
-  const monthDiff = today.getMonth() - birth.getMonth()
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) age--
-  return age
+  let years = today.getFullYear() - BIRTH_DATE.getFullYear()
+  const beforeBirthday =
+    today.getMonth() < BIRTH_DATE.getMonth() ||
+    (today.getMonth() === BIRTH_DATE.getMonth() && today.getDate() < BIRTH_DATE.getDate())
+  return beforeBirthday ? years - 1 : years
 }
 
-const age = calculateAge('1999-05-14')
+// The page is pre-rendered at build time: refresh the age in the browser so it never goes stale.
+const age = ref(computeAge())
+
+const skillGroups = [
+  {
+    label: 'Core Stack',
+    skills: [
+      { name: 'Node.js', featured: true },
+      { name: 'Vue.js', featured: true },
+      { name: 'React' },
+      { name: 'React Native' },
+      { name: 'Flutter' }
+    ]
+  },
+  {
+    label: 'Languages',
+    skills: [{ name: 'Python' }, { name: 'Go' }, { name: 'C' }, { name: 'C++' }]
+  },
+  {
+    label: 'Database',
+    skills: [{ name: 'MongoDB', featured: true }]
+  }
+]
+
+const educationSteps = [
+  {
+    years: 'Years 1–2',
+    text: 'Mastery of fundamental programming languages (C, C++) forming the essential foundation for software engineering, AI, and cybersecurity careers.'
+  },
+  {
+    years: 'Year 3',
+    text: 'Expanded learning to additional languages and technologies including Python, web security, mobile development, and frontend frameworks. Initiated the Innovation Project (EIP), a 3-year ambitious technical project.'
+  },
+  {
+    years: 'Year 4',
+    text: 'International academic year abroad at Epitech Barcelona, Spain. Focused on app development and full stack applications.'
+  },
+  {
+    years: 'Year 5',
+    text: 'Professionalization at Epitech Paris campus. Comprehensive curriculum covering backend development (Python, Node.js, Go), frontend frameworks (Vue, React), mobile development (React Native, Flutter), and MongoDB.'
+  }
+]
+
+const siteUrl = useRuntimeConfig().public.siteUrl
+
+usePageSeo({
+  title: site.title,
+  description: site.description,
+  path: '/'
+})
 
 useHead({
-  title: 'Marius Ledig — Full Stack Developer & Entrepreneur',
-  meta: [
+  link: [{ rel: 'preload', as: 'image', href: landscapeImage, fetchpriority: 'high' }],
+  script: [
     {
-      name: 'description',
-      content: 'Marius Ledig — Full Stack Developer and Entrepreneur based in Strasbourg, France. Master 2 from Epitech. Founder of Affluence Store.'
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': `${siteUrl}/#website`,
+            url: `${siteUrl}/`,
+            name: site.name,
+            inLanguage: 'en',
+            publisher: { '@id': `${siteUrl}/#person` }
+          },
+          {
+            '@type': 'ProfilePage',
+            '@id': `${siteUrl}/#profile`,
+            url: `${siteUrl}/`,
+            name: site.title,
+            mainEntity: { '@id': `${siteUrl}/#person` }
+          },
+          {
+            '@type': 'Person',
+            '@id': `${siteUrl}/#person`,
+            name: site.name,
+            url: `${siteUrl}/`,
+            image: `${siteUrl}${myselfImage}`,
+            jobTitle: 'Full Stack Developer',
+            description:
+              'Full Stack Developer and Entrepreneur based in Strasbourg, France. Master 2 from Epitech. Founder of Affluence Store.',
+            sameAs: [site.github, site.linkedin],
+            address: { '@type': 'PostalAddress', addressLocality: 'Strasbourg', addressCountry: 'FR' },
+            alumniOf: { '@type': 'CollegeOrUniversity', name: 'Epitech', url: 'https://www.epitech.eu' },
+            worksFor: { '@type': 'Organization', name: 'Affluence Store', url: 'https://affluencestore.fr' },
+            knowsAbout: ['Node.js', 'Vue.js', 'React', 'MongoDB', 'Python', 'Go', 'React Native', 'Flutter']
+          }
+        ]
+      })
     }
-  ],
-  link: [
-    { rel: 'preload', as: 'image', href: landscapeImage, fetchpriority: 'high' }
   ]
 })
 
 onMounted(() => {
+  age.value = computeAge()
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -161,15 +254,9 @@ onMounted(() => {
 
 <style scoped>
 .hero {
-  position: relative;
   background-size: cover;
   background-position: bottom;
   background-repeat: no-repeat;
-}
-
-.hero .container {
-  position: relative;
-  z-index: 1;
 }
 
 .about-me-content {
@@ -198,28 +285,17 @@ onMounted(() => {
   object-fit: cover;
 }
 
-@media (max-width: 768px) {
-  .about-me-content {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .about-me-image {
-    width: 150px;
-    height: 150px;
-  }
-}
-
 .hero-badge {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
+  width: fit-content;
   background: rgba(34, 197, 94, 0.08);
   border: 1px solid rgba(34, 197, 94, 0.25);
   border-radius: 20px;
   padding: 5px 14px;
-  margin-bottom: 1.5rem;
-  font-family: 'Montserrat', sans-serif;
+  margin: 1rem auto 1.5rem;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.5px;
@@ -237,11 +313,6 @@ onMounted(() => {
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 6px rgba(34, 197, 94, 0.5); }
-  50%       { box-shadow: 0 0 16px rgba(34, 197, 94, 0.9), 0 0 24px rgba(34, 197, 94, 0.35); }
-}
-
 .hero-scroll-cue {
   margin-top: 2rem;
   display: flex;
@@ -250,28 +321,74 @@ onMounted(() => {
   animation: hero-bob 2s ease-in-out infinite;
 }
 
-@keyframes hero-bob {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(7px); }
+.skills-group + .skills-group {
+  margin-top: 1.25rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-badge-dot { animation: none; }
-  .hero-scroll-cue { animation: none; }
-}
-
+/* h3 used for document outline, styled as a small label */
 .skills-group-label {
   font-family: 'Montserrat', sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: #6b7280;
-  margin-top: 1rem;
+  color: #9ca3af;
+  margin: 0.75rem 0 0.5rem;
+  padding-left: 0;
+}
+
+.skills-group-label::before {
+  display: none;
+}
+
+.resume-cta {
+  margin-top: 1.25rem;
+}
+
+.eip-block {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--secondary-color);
+  background: rgba(251, 191, 36, 0.05);
+}
+
+.eip-title {
+  font-size: 1rem;
+  letter-spacing: 1.5px;
+  color: var(--secondary-color);
   margin-bottom: 0.5rem;
 }
 
-.skills-group-label:first-of-type {
-  margin-top: 0.25rem;
+.eip-block p {
+  margin: 0;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 6px rgba(34, 197, 94, 0.5); }
+  50% { box-shadow: 0 0 16px rgba(34, 197, 94, 0.9), 0 0 24px rgba(34, 197, 94, 0.35); }
+}
+
+@keyframes hero-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+@media (max-width: 768px) {
+  .about-me-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about-me-image {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge-dot,
+  .hero-scroll-cue {
+    animation: none;
+  }
 }
 </style>

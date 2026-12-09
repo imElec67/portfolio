@@ -24,30 +24,6 @@
     </div>
 
     <div class="detail-section">
-      <h2>Screenshots</h2>
-      <div class="screenshot-grid">
-        <div class="screenshot-placeholder">
-          <div class="screenshot-placeholder-inner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Discord notification — new drop</span>
-          </div>
-        </div>
-        <div class="screenshot-placeholder">
-          <div class="screenshot-placeholder-inner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Discord notification — restock</span>
-          </div>
-        </div>
-        <div class="screenshot-placeholder">
-          <div class="screenshot-placeholder-inner">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>PM2 process list — production</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="detail-section">
       <h2>Monitor Types</h2>
 
       <div class="monitor-card">
@@ -238,40 +214,13 @@
   </div>
 </template>
 
-<script setup>
-</script>
-
 <style scoped>
-.project-content { display: flex; flex-direction: column; gap: 3rem; }
-
-.detail-section h2 {
-  font-family: 'Bungee', sans-serif;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 1.5rem;
-  position: relative;
-  display: inline-block;
-}
-.detail-section h2::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 60px; height: 4px; background: var(--gradient-primary); }
-.detail-section p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem; max-width: 70ch; }
-
-.screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
-.screenshot-placeholder { background: rgba(255,255,255,0.03); border: 2px dashed rgba(220,38,38,0.3); border-radius: 8px; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 0.3s, background 0.3s; }
-.screenshot-placeholder:hover { border-color: var(--primary-color); background: rgba(220,38,38,0.05); }
-.screenshot-placeholder-inner { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; color: rgba(220,38,38,0.5); font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; text-align: center; padding: 1rem; }
-
 /* Monitor cards */
 .monitor-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.25rem; }
 .monitor-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
 .monitor-header h3 { font-family: 'Bungee', sans-serif; font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-color); margin: 0; padding: 0; }
 .monitor-header h3::before { display: none; }
 .monitor-card > p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.75; margin-bottom: 1.25rem; max-width: none; }
-.monitor-card > p code { font-family: 'Courier New', monospace; font-size: 0.85em; background: rgba(220,38,38,0.12); color: var(--primary-color); padding: 1px 5px; border-radius: 3px; }
 .lang-badge { font-family: 'Bungee', sans-serif; font-size: 0.7rem; letter-spacing: 1px; padding: 3px 10px; border-radius: 3px; }
 .lang-badge.go { background: rgba(0,173,216,0.15); color: #38bdf8; border: 1px solid rgba(0,173,216,0.3); }
 .lang-badge.python { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
@@ -292,14 +241,7 @@
 .loop-content h3::before { display: none; }
 .loop-content p { font-family: 'Montserrat', sans-serif; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.7; margin: 0; max-width: none; }
 
-.tech-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
-.tech-item { display: flex; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem; background: var(--bg-card); border: 1px solid var(--border-color); border-left: 3px solid var(--primary-color); border-radius: 0 6px 6px 0; }
-.tech-name { font-family: 'Bungee', sans-serif; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--primary-color); flex-shrink: 0; min-width: 140px; }
-.tech-desc { font-family: 'Montserrat', sans-serif; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; }
-
 @media (max-width: 768px) {
-  .tech-item { flex-direction: column; gap: 0.25rem; }
-  .tech-name { min-width: unset; }
   .monitor-detail-grid { grid-template-columns: 1fr; }
 }
 </style>

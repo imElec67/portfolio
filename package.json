@@ -4,16 +4,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
     "dev": "TMPDIR=/tmp nuxt dev",
-    "generate": "nuxt generate && printf '' > dist/_redirects",
-    "preview": "nuxt preview",
+    "build": "nuxt build",
+    "generate": "nuxt generate && printf \"\" > dist/_redirects",
+    "preview": "npx wrangler pages dev dist",
+    "assets": "node scripts/generate-assets.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "nuxt": "^4.4.7",
-    "vue": "^3.5.35",
-    "vue-router": "^5.1.0"
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@fontsource/bungee": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6"
+  }
 }

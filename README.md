@@ -1,73 +1,121 @@
-# Portfolio - Marius Ledig
+# Portfolio — Marius Ledig
 
-A modern portfolio website built with Nuxt 4.2.1, featuring a landing page with resume, projects showcase, and contact page.
+Personal portfolio of Marius Ledig, Full Stack Developer & Entrepreneur: resume, projects and contact form.
+"Dark dojo" theme (deep brown, red → amber gradients, Bungee + Montserrat), statically generated with
+Nuxt and hosted on Cloudflare Pages.
 
-## Features
+## Stack
 
-- 🏠 **Landing Page** - Personal resume with skills, experience, and education
-- 💼 **Projects Page** - Grid layout showcasing projects (3 per row)
-- 📄 **Project Details** - Individual project pages with full descriptions
-- 📧 **Contact Page** - Contact form and direct links
+- **Nuxt 4.7** (Vue 3.5, Vite 8 bundled by Nuxt), plain JavaScript, plain CSS (no framework)
+- **Static generation** (`nuxt generate`, preset `cloudflare-pages-static`) — every page is pre-rendered HTML
+- **Cloudflare Pages Function** for the contact form (`functions/api/contact.js`)
+- **Cloudflare Turnstile** (captcha) + **Resend** (email delivery)
 
-## Tech Stack
-
-- Nuxt 4.2.1
-- Vue 3
-- TypeScript
-- Modern CSS with CSS Variables
-
-## Getting Started
-
-### Installation
+## Getting started
 
 ```bash
 npm install
+npm run dev          # http://localhost:3000
 ```
 
-### Development
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server with hot reload |
+| `npm run generate` | Production build into `dist/` (static HTML + `_headers`) |
+| `npm run preview` | Serves `dist/` with Wrangler, exactly like Cloudflare Pages (including `/api/contact`) |
+| `npm run assets` | Regenerates the favicons, the Open Graph image and the compressed hero (`scripts/generate-assets.mjs`) |
 
-```bash
-npm run dev
-```
-
-Visit http://localhost:3000
-
-### Build
-
-```bash
-npm run build
-```
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-## Project Structure
+## Project structure
 
 ```
 portfolio/
-├── assets/
-│   └── css/
-│       └── main.css
-├── layouts/
-│   └── default.vue
+├── data/
+│   ├── site.js              # identity: name, title, description, links (single source of truth)
+│   └── projects.js          # every project: texts, technologies, links, screenshots, related projects
 ├── pages/
-│   ├── index.vue (Landing/Resume)
-│   ├── projects/
-│   │   ├── index.vue (Projects List)
-│   │   └── [id].vue (Project Detail)
-│   └── contact.vue
-├── app.vue
-├── nuxt.config.ts
-└── package.json
+│   ├── index.vue            # home / resume
+│   ├── projects/index.vue   # projects grid with technology filter
+│   ├── projects/[id].vue    # project detail page (header, detail component, screenshots, related)
+│   └── contact.vue          # contact form (Turnstile) + direct links
+├── components/
+│   ├── ProjectCard.vue      # card used in the projects grid
+│   ├── Particles.vue        # animated background
+│   └── projects/*.vue       # long-form content of each project
+├── composables/
+│   ├── usePageSeo.js        # title, description, canonical, Open Graph, Twitter per page
+│   └── useProjectImages.js  # only renders project images that exist in public/projects/
+├── server/routes/           # sitemap.xml, robots.txt, llms.txt (generated at build time)
+├── functions/api/contact.js # Cloudflare Pages Function: validation + captcha + email
+├── scripts/generate-assets.mjs
+├── assets/css/
+│   ├── main.css             # theme variables, layout, shared components
+│   └── project-detail.css   # building blocks of the project pages
+├── public/                  # favicons, og-image.png, manifest, project images
+├── layouts/default.vue      # header, mobile menu, footer
+└── error.vue                # 404 / error page
 ```
 
-## Customization
+## Editing content
 
-You can easily customize:
-- Personal information in `pages/index.vue`
-- Projects in `pages/projects/index.vue` and `pages/projects/[id].vue`
-- Contact information in `pages/contact.vue`
-- Styling in `assets/css/main.css`
+- **Personal info, title, links** → `data/site.js`
+- **Projects** (titles, descriptions, technologies, live URL, related projects) → `data/projects.js`
+  A new project also needs a content component in `components/projects/` registered in `pages/projects/[id].vue`.
+- **Resume** (skills, experience, education, EIP) → `pages/index.vue`
+- **Theme** → CSS variables at the top of `assets/css/main.css`
+
+### Project images
+
+Drop images into `public/projects/<project-id>/` with the file names listed in `data/projects.js`.
+They appear automatically at the next build; missing images are simply not shown.
+
+| File | Size | Used for |
+|---|---|---|
+| `cover.webp` | 1600×900 | project card + top of the detail page + social preview |
+| `<screenshot>.webp` | 1600×1000 (16:10) | "Screenshots" gallery of the detail page |
+
+Export screenshots as WebP (quality ~80) to keep pages light.
+
+## Contact form setup (Cloudflare)
+
+The form posts to `/api/contact`, which checks the Turnstile captcha and sends the message with Resend.
+
+1. **Turnstile** — Cloudflare dashboard → Turnstile → *Add widget* with your domain. You get a site key and a secret key.
+2. **Resend** — create an account at resend.com and an API key. Without a verified domain, Resend only
+   delivers to the address of the Resend account itself, sent from `onboarding@resend.dev`; verify your
+   domain to use your own sender address.
+3. **Cloudflare Pages** → your project → *Settings* → *Variables and Secrets*:
+
+| Variable | Type | Value |
+|---|---|---|
+| `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | build variable | Turnstile site key |
+| `NUXT_PUBLIC_SITE_URL` | build variable | `https://your-domain` (no trailing slash) |
+| `TURNSTILE_SECRET_KEY` | secret | Turnstile secret key |
+| `RESEND_API_KEY` | secret | Resend API key |
+| `CONTACT_TO` | variable | address that receives the messages |
+| `CONTACT_FROM` | variable (optional) | e.g. `Portfolio <contact@your-domain>` once the domain is verified |
+
+Locally, the Turnstile **test** site key is used (it always passes). To test the function end to end:
+
+```bash
+npm run generate
+npx wrangler pages dev dist --binding TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA --binding RESEND_API_KEY=re_xxx --binding CONTACT_TO=you@example.com
+```
+
+## SEO & AI crawlers
+
+- Per-page title, description, canonical, Open Graph and Twitter tags (`usePageSeo`)
+- JSON-LD: `Person`, `WebSite`, `ProfilePage` on the home page; `CreativeWork` + `BreadcrumbList` on each project
+- `sitemap.xml`, `robots.txt` (every crawler allowed, AI crawlers listed explicitly) and `llms.txt`, all generated from `data/`
+- Clean URLs without trailing slash (`autoSubfolderIndex: false`), real 404 status for unknown pages
+- Security headers via `routeRules` → `dist/_headers`
+
+**Cloudflare setting to check:** *Security → Bots / AI Crawl Control* can block AI crawlers at the edge whatever
+`robots.txt` says, and *managed robots.txt* can prepend disallow rules. Keep both off for the site to be readable by AI assistants.
+
+## Deployment
+
+Cloudflare Pages, connected to this repository:
+
+- Build command: `npm run generate`
+- Output directory: `dist`
+- The `functions/` folder is deployed automatically as Pages Functions.

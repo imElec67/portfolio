@@ -1,101 +1,97 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { existsSync, readdirSync } from 'node:fs'
+import { site } from './data/site.js'
+import { projects } from './data/projects.js'
+
+/**
+ * Lists the images present in public/projects/ at build time, so pages only
+ * render the screenshots that actually exist (see data/projects.js).
+ */
+const listProjectImages = (): string[] => {
+  const dir = 'public/projects'
+  if (!existsSync(dir)) return []
+  return readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .filter((file) => /\.(webp|avif|png|jpe?g)$/i.test(file))
+    .map((file) => file.split('\\').join('/'))
+}
+
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
+  compatibilityDate: '2026-12-01',
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
-    vite: {
-    optimizeDeps: {
-      include: [
-        '@vue/devtools-core',
-        '@vue/devtools-kit',
-      ]
+  css: ['~/assets/css/main.css', '~/assets/css/project-detail.css'],
+
+  runtimeConfig: {
+    public: {
+      // TODO: confirm the real domain. Override with NUXT_PUBLIC_SITE_URL, no trailing slash.
+      siteUrl: 'https://mariusledig.com',
+      // Cloudflare Turnstile site key (public). Override with NUXT_PUBLIC_TURNSTILE_SITE_KEY.
+      // The default is Cloudflare's test key, which always passes.
+      turnstileSiteKey: '1x00000000000000000000AA',
+      projectImages: listProjectImages()
     }
   },
+
   nitro: {
-    preset: 'cloudflare-pages-static',
+    // Only use the Cloudflare static preset for production builds/generate.
+    // During `nuxt dev` it makes the dev server reply 426 to every request,
+    // so we fall back to the default node-based dev server locally.
+    preset: process.env.NODE_ENV === 'production' ? 'cloudflare-pages-static' : undefined,
     prerender: {
+      // /projects -> projects.html: Cloudflare Pages then serves clean URLs without a
+      // trailing slash, so canonicals, sitemap and links all point at the final URL.
+      autoSubfolderIndex: false,
+      failOnError: true,
       crawlLinks: true,
       routes: [
         '/',
         '/projects',
         '/contact',
-        '/projects/affluence-dashboard',
-        '/projects/affluence-website',
-        '/projects/proxcop',
-        '/projects/pokecop',
-        '/projects/monitors',
-        '/projects/monitor-manager'
+        ...projects.map((p) => `/projects/${p.id}`),
+        '/sitemap.xml',
+        '/robots.txt',
+        '/llms.txt'
       ]
     }
   },
+
+  // Written to dist/_headers by the Cloudflare preset.
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Frame-Options': 'DENY',
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+        'Strict-Transport-Security': 'max-age=31536000'
+      }
+    }
+  },
+
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
-      title: 'Marius Ledig — Full Stack Developer & Entrepreneur',
+      title: site.title,
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        {
-          name: 'description',
-          content: 'Marius Ledig — Full Stack Developer and Entrepreneur based in Strasbourg, France. Master 2 from Epitech. Founder of Affluence Store. Specialized in Node.js, Vue.js, and MongoDB.'
-        },
-        // Open Graph
-        { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'Nassim' },
-        {
-          property: 'og:description',
-          content: 'Full Stack Developer and Entrepreneur based in Strasbourg. Founder of Affluence Store. Master 2 from Epitech.'
-        },
-        { property: 'og:locale', content: 'en_US' },
-        // Twitter Card
-        { name: 'twitter:card', content: 'summary' },
-        { name: 'twitter:title', content: 'Marius Ledig — Full Stack Developer & Entrepreneur' },
-        {
-          name: 'twitter:description',
-          content: 'Full Stack Developer and Entrepreneur based in Strasbourg, France.'
-        },
-        // Technical
-        { name: 'theme-color', content: '#1a1612' },
-        { name: 'robots', content: 'index, follow' }
+        { name: 'theme-color', content: site.themeColor },
+        { name: 'author', content: site.name },
+        { name: 'robots', content: 'index, follow, max-image-preview:large' },
+        { property: 'og:site_name', content: site.name },
+        { property: 'og:locale', content: site.locale },
+        { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
+        { rel: 'describedby', type: 'text/markdown', href: '/llms.txt' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Bungee&display=swap'
-        }
-      ],
-      script: [
-        {
-          innerHTML: `(function(){try{document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()`,
-          type: 'text/javascript',
-          tagPosition: 'head'
-        },
-        {
-          type: 'application/ld+json',
-          innerHTML: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: 'Marius Ledig',
-            jobTitle: 'Full Stack Developer',
-            description: 'Full Stack Developer and Entrepreneur. Master 2 from Epitech. Founder of Affluence Store.',
-            sameAs: [
-              'https://github.com/imElec67',
-              'https://www.linkedin.com/in/marius-ledig/'
-            ],
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: 'Strasbourg',
-              addressCountry: 'FR'
-            },
-            alumniOf: {
-              '@type': 'EducationalOrganization',
-              name: 'Epitech'
-            },
-            knowsAbout: ['Node.js', 'Vue.js', 'React', 'MongoDB', 'Python', 'Go', 'React Native', 'Flutter']
-          })
         }
       ]
     }
