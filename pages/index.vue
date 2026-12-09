@@ -310,7 +310,18 @@ onMounted(() => {
   background: #22c55e;
   box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
   flex-shrink: 0;
-  animation: pulse-dot 2s ease-in-out infinite;
+  position: relative;
+}
+
+/* Pulse with transform + opacity only (no repaint), instead of animating box-shadow */
+.hero-badge-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.45);
+  animation: pulse-ring 2s ease-out infinite;
+  will-change: transform, opacity;
 }
 
 .hero-scroll-cue {
@@ -319,6 +330,7 @@ onMounted(() => {
   justify-content: center;
   color: rgba(255, 255, 255, 0.3);
   animation: hero-bob 2s ease-in-out infinite;
+  will-change: transform;
 }
 
 .skills-group + .skills-group {
@@ -363,9 +375,9 @@ onMounted(() => {
   margin: 0;
 }
 
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 6px rgba(34, 197, 94, 0.5); }
-  50% { box-shadow: 0 0 16px rgba(34, 197, 94, 0.9), 0 0 24px rgba(34, 197, 94, 0.35); }
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
 }
 
 @keyframes hero-bob {
@@ -386,7 +398,7 @@ onMounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-badge-dot,
+  .hero-badge-dot::after,
   .hero-scroll-cue {
     animation: none;
   }

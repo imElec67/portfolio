@@ -5,10 +5,13 @@
 </template>
 
 <script setup>
-// Fewer particles on small screens, where GPU budget is tighter.
-const PARTICLE_COUNT_DESKTOP = 35
-const PARTICLE_COUNT_MOBILE = 18
-const COLORS = ['#dc2626', '#b91c1c', '#f59e0b', '#d97706', '#ef4444', '#fbbf24']
+// Embers rising in the background. Kept cheap for the GPU:
+// - the glow is a radial-gradient painted once, not a box-shadow;
+// - only transform and opacity animate, so the browser never repaints them;
+// - fewer embers on small screens.
+const PARTICLE_COUNT_DESKTOP = 22
+const PARTICLE_COUNT_MOBILE = 10
+const COLORS = ['220, 38, 38', '245, 158, 11', '239, 68, 68', '251, 191, 36']
 
 const particles = ref([])
 
@@ -18,25 +21,20 @@ onMounted(() => {
   const count = window.matchMedia('(max-width: 768px)').matches ? PARTICLE_COUNT_MOBILE : PARTICLE_COUNT_DESKTOP
 
   particles.value = Array.from({ length: count }, (_, i) => {
-    const size = Math.random() * 2 + 1
-    const color = COLORS[i % COLORS.length]
-    const drift = (Math.random() - 0.5) * 120
+    const size = Math.round(Math.random() * 6 + 6) // glow included
+    const rgb = COLORS[i % COLORS.length]
+    const drift = Math.round((Math.random() - 0.5) * 120)
 
     return {
       id: i,
       style: {
-        left: `${Math.random() * 100}%`,
-        top: `${Math.random() * 100}%`,
+        left: `${(Math.random() * 100).toFixed(2)}%`,
         width: `${size}px`,
         height: `${size}px`,
-        backgroundColor: color,
-        boxShadow: `0 0 ${size * 3}px ${color}`,
-        animationName: i % 2 === 0 ? 'particle-float-right' : 'particle-float-left',
-        animationDuration: `${Math.random() * 40 + 25}s`,
-        animationDelay: `-${Math.random() * 35}s`,
-        animationTimingFunction: 'ease-in-out',
-        animationIterationCount: 'infinite',
-        '--drift': `${drift}px`,
+        background: `radial-gradient(circle, rgba(${rgb}, 1) 0 18%, rgba(${rgb}, 0.35) 35%, transparent 70%)`,
+        animationDuration: `${Math.round(Math.random() * 30 + 30)}s`,
+        animationDelay: `-${Math.round(Math.random() * 40)}s`,
+        '--drift': `${drift}px`
       }
     }
   })
@@ -55,32 +53,26 @@ onMounted(() => {
 
 .particle {
   position: absolute;
+  top: 100%;
   border-radius: 50%;
-  will-change: transform;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: particle-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
-@keyframes particle-float-right {
+@keyframes particle-rise {
   0% {
-    transform: translateY(110vh) translateX(0) scale(0);
+    transform: translate3d(0, 0, 0);
     opacity: 0;
   }
-  8% { opacity: 0.85; }
-  92% { opacity: 0.85; }
+  10%,
+  85% {
+    opacity: 0.8;
+  }
   100% {
-    transform: translateY(-80px) translateX(var(--drift)) scale(1.2);
-    opacity: 0;
-  }
-}
-
-@keyframes particle-float-left {
-  0% {
-    transform: translateY(110vh) translateX(0) scale(0);
-    opacity: 0;
-  }
-  8% { opacity: 0.85; }
-  92% { opacity: 0.85; }
-  100% {
-    transform: translateY(-80px) translateX(calc(var(--drift) * -1)) scale(1.2);
+    transform: translate3d(var(--drift), calc(-100vh - 40px), 0);
     opacity: 0;
   }
 }
