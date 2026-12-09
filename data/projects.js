@@ -15,7 +15,7 @@ export const projects = [
   {
     id: 'affluence-dashboard',
     metaDescription:
-      'Retail management platform for a sneaker resale store: inventory, payouts, PDF receipts, gift cards and WooCommerce sync. Vue 3, Node.js, MongoDB.',
+      'In-house software running Affluence, a Strasbourg sneaker store: consignment, counter sales, till, stock, website sync and depositor accounts.',
     related: ['affluence-website'],
     title: 'Affluence Dashboard',
     initials: 'AD',
@@ -23,16 +23,16 @@ export const projects = [
     url: '',
     technologies: ['Vue.js', 'Node.js', 'Express.js', 'MongoDB'],
     shortDescription:
-      'Full business management platform for a sneaker resale store — inventory, payouts, receipts, gift cards, till cash, WooCommerce sync, and StockX pricing.',
+      'The in-house software our sneaker store runs on: it follows every consigned pair until its owner is paid, handles counter sales and the till, and keeps the website stock in sync.',
     description:
-      "The operational backbone of Affluence Store — a sneaker and collectibles resale business in Strasbourg. Manages inventory lifecycle (intake → sale → payout), generates PDF receipts and gift cards client-side with jsPDF, reconciles the till register, and syncs stock to WooCommerce automatically. Each depositor has a personal view of their inventory and earnings. Notifications fire over Discord and email when a depositor's item sells. Built with Vue 3, Ant Design Vue 4, Chart.js, Node.js Express, and MongoDB (20 models, 12 route modules).",
+      'At Affluence, our Strasbourg sneaker store, much of the stock belongs to customers who leave their pairs with us on consignment. I built the software the shop runs on: it follows every pair from arrival to payout, handles sales and the till at the counter, keeps the online store in sync and gives each depositor a space to follow their sales.',
     screenshots: [
-      { file: 'overview.webp', label: 'Dashboard home — overview' },
-      { file: 'inventory.webp', label: 'Inventory management table' },
-      { file: 'stats.webp', label: 'Stats — Chart.js analytics' },
-      { file: 'receipt.webp', label: 'Receipt PDF preview' },
-      { file: 'till-cash.webp', label: 'Till cash management' },
-      { file: 'gift-card.webp', label: 'Gift card generation' }
+      { file: 'login.webp', label: 'Sign-in for the team and depositors' },
+      { file: 'home.webp', label: 'Depositor space: pairs and earnings' },
+      { file: 'stock.webp', label: 'Stock by model and size' },
+      { file: 'sale.webp', label: 'Selling at the counter' },
+      { file: 'walls.webp', label: 'Shop walls layout' },
+      { file: 'stats.webp', label: 'Sales statistics' }
     ]
   },
   {
