@@ -1,15 +1,16 @@
 <template>
   <article v-if="project">
     <div class="project-hero">
-      <img
-        v-if="cover"
-        :src="cover"
-        :alt="`${project.title} screenshot`"
-        class="project-hero-image"
-        width="1600"
-        height="900"
-        fetchpriority="high"
-      />
+      <button v-if="cover" type="button" class="project-hero-open" :aria-label="`Enlarge: ${project.title}`" @click="viewer.open(0)">
+        <img
+          :src="cover"
+          :alt="`${project.title} screenshot`"
+          class="project-hero-image"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+      </button>
       <span v-else class="project-hero-monogram" aria-hidden="true">{{ project.initials }}</span>
     </div>
 
@@ -40,11 +41,14 @@
 
           <div v-if="screenshots.length" class="detail-section">
             <h2>Screenshots</h2>
-            <ScreenshotGallery :shots="screenshots" />
+            <ScreenshotGallery :shots="screenshots" @open="(i) => viewer.open(i + viewerOffset)" />
           </div>
         </div>
       </div>
     </div>
+
+    <!-- One viewer for the cover and the screenshots, so arrows go through all of them -->
+    <ScreenshotLightbox v-if="viewerShots.length" ref="viewer" :shots="viewerShots" />
 
     <!-- Not a <nav>: these are contextual content links, not site navigation -->
     <div class="project-related container">
@@ -103,6 +107,9 @@ const related = project.related.map(findProject).filter(Boolean)
 const { coverFor, screenshotsFor } = useProjectImages()
 const cover = coverFor(project)
 const screenshots = screenshotsFor(project)
+const viewer = ref(null)
+const viewerOffset = cover ? 1 : 0
+const viewerShots = [...(cover ? [{ file: 'cover.webp', src: cover, label: project.title }] : []), ...screenshots]
 const hostname = project.url ? new URL(project.url).hostname : ''
 
 const path = `/projects/${project.id}`

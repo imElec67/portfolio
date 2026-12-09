@@ -34,6 +34,21 @@
   pointer-events: none;
 }
 
+.project-hero-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.project-hero-open:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -4px;
+}
+
 .project-hero-image {
   width: 100%;
   height: 100%;
