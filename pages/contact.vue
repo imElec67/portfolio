@@ -202,8 +202,6 @@ usePageSeo({
   gap: 0.5rem;
   padding: 0.875rem 1.5rem;
   background: var(--bg-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border-color);
   border-radius: 16px;
   color: var(--text-secondary);
@@ -277,8 +275,6 @@ usePageSeo({
 
 .contact-info-card {
   background: var(--bg-card);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
   padding: 1.5rem;
   border-radius: 8px;
   box-shadow: var(--shadow-glass);

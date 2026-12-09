@@ -1,11 +1,11 @@
 /**
- * Cloudflare Pages Function — POST /api/contact
+ * POST /api/contact — contact form handler, called from worker/index.js
  *
  * 1. Validates the form fields
  * 2. Verifies the Cloudflare Turnstile token (captcha)
  * 3. Sends the message by email through Cloudflare Email Service (REST API)
  *
- * Environment variables (Cloudflare Pages > Settings > Variables and Secrets):
+ * Environment variables (Workers & Pages > portfolio > Settings > Variables and Secrets):
  *   TURNSTILE_SECRET_KEY   (secret)  Turnstile secret key
  *   CF_EMAIL_API_TOKEN     (secret)  Cloudflare API token allowed to send emails
  *   CF_ACCOUNT_ID                    Cloudflare account ID
@@ -42,7 +42,7 @@ async function verifyTurnstile(token, secret, ip) {
   return result.success === true
 }
 
-export async function onRequestPost({ request, env }) {
+export async function handleContact(request, env) {
   const configured = ['TURNSTILE_SECRET_KEY', 'CF_EMAIL_API_TOKEN', 'CF_ACCOUNT_ID', 'CONTACT_TO', 'CONTACT_FROM']
   if (configured.some((key) => !env[key])) {
     return json({ ok: false, error: 'The contact form is not configured yet.' }, 503)

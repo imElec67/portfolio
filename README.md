@@ -2,13 +2,13 @@
 
 Personal portfolio of Marius Ledig, Full Stack Developer & Entrepreneur: resume, projects and contact form.
 "Dark dojo" theme (deep brown, red → amber gradients, Bungee + Montserrat), statically generated with
-Nuxt and hosted on Cloudflare Pages.
+Nuxt and hosted on Cloudflare Workers (static assets).
 
 ## Stack
 
 - **Nuxt 4.7** (Vue 3.5, Vite 8 bundled by Nuxt), plain JavaScript, plain CSS (no framework)
 - **Static generation** (`nuxt generate`, preset `cloudflare-pages-static`) — every page is pre-rendered HTML
-- **Cloudflare Pages Function** for the contact form (`functions/api/contact.js`)
+- **Cloudflare Worker** serving the static site, with one API route for the contact form (`worker/`)
 - **Cloudflare Turnstile** (captcha) + **Cloudflare Email Service** (email delivery)
 
 ## Getting started
@@ -22,7 +22,7 @@ npm run dev          # http://localhost:3000
 |---|---|
 | `npm run dev` | Dev server with hot reload |
 | `npm run generate` | Production build into `dist/` (static HTML + `_headers`) |
-| `npm run preview` | Serves `dist/` with Wrangler, exactly like Cloudflare Pages (including `/api/contact`) |
+| `npm run preview` | Runs the Worker locally with Wrangler, exactly like production (static site + `/api/contact`) |
 | `npm run assets` | Regenerates the favicons, the Open Graph image and the compressed hero (`scripts/generate-assets.mjs`) |
 
 ## Project structure
@@ -45,7 +45,9 @@ portfolio/
 │   ├── usePageSeo.js        # title, description, canonical, Open Graph, Twitter per page
 │   └── useProjectImages.js  # only renders project images that exist in public/projects/
 ├── server/routes/           # sitemap.xml, robots.txt, llms.txt (generated at build time)
-├── functions/api/contact.js # Cloudflare Pages Function: validation + captcha + email
+├── worker/index.js          # Worker entry: /api/contact, everything else = static files
+├── worker/contact.js        # contact form: validation + captcha + email
+├── wrangler.jsonc           # Worker config (assets dir, routing, 404 handling)
 ├── scripts/generate-assets.mjs
 ├── assets/css/
 │   ├── main.css             # theme variables, layout, shared components
@@ -89,7 +91,7 @@ Prerequisite: the domain is on Cloudflare.
    - add the address that will receive the messages as a **destination address** and click the confirmation link it receives.
 3. **API token** — *My Profile → API Tokens → Create Token*, custom token with the **email sending** permission
    on your account. Note your **Account ID** (shown on the account home page).
-4. **Cloudflare Pages** → your project → *Settings* → *Variables and Secrets*:
+4. **Workers & Pages** → `portfolio` → *Settings* → *Variables and Secrets*:
 
 | Variable | Type | Value |
 |---|---|---|
@@ -101,12 +103,13 @@ Prerequisite: the domain is on Cloudflare.
 | `CONTACT_TO` | variable | the verified destination address that receives the messages |
 | `CONTACT_FROM` | variable | sender on the onboarded domain, e.g. `contact@your-domain` |
 
-Redeploy after adding variables. Locally, the Turnstile **test** site key is used (it always passes).
+"Build variable" rows go in *Settings → Build → Variables and secrets* (read by `npm run generate`); the others are
+runtime variables of the Worker (*Settings → Variables and Secrets*). Redeploy after adding variables. Locally, the Turnstile **test** site key is used (it always passes).
 To test the function end to end:
 
 ```bash
 npm run generate
-npx wrangler pages dev dist --binding TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA --binding CF_EMAIL_API_TOKEN=xxx --binding CF_ACCOUNT_ID=xxx --binding CONTACT_TO=you@example.com --binding CONTACT_FROM=contact@your-domain
+npx wrangler dev --var TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA --var CF_EMAIL_API_TOKEN:xxx --var CF_ACCOUNT_ID:xxx --var CONTACT_TO:you@example.com --var CONTACT_FROM:contact@your-domain
 ```
 
 ## SEO & AI crawlers
@@ -122,8 +125,10 @@ npx wrangler pages dev dist --binding TURNSTILE_SECRET_KEY=1x0000000000000000000
 
 ## Deployment
 
-Cloudflare Pages, connected to this repository:
+Cloudflare Workers (Workers Builds), connected to this repository. Every push to `main` deploys.
 
 - Build command: `npm run generate`
-- Output directory: `dist`
-- The `functions/` folder is deployed automatically as Pages Functions.
+- Deploy command: `npx wrangler deploy` (reads `wrangler.jsonc`)
+- `wrangler.jsonc` serves `dist/` as static assets and only runs `worker/index.js` for `/api/*`.
+  The Worker `name` must match the one in the dashboard (`portfolio`).
+- Build variables (`NUXT_PUBLIC_*`) are read at build time: redeploy after changing them.

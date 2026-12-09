@@ -79,8 +79,6 @@ usePageSeo({
 .filter-btn {
   padding: 0.625rem 1.25rem;
   background: var(--bg-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border: 2px solid var(--border-color);
   border-radius: 4px;
   color: var(--text-secondary);

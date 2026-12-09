@@ -5,7 +5,9 @@
 </template>
 
 <script setup>
-const PARTICLE_COUNT = 45
+// Fewer particles on small screens, where GPU budget is tighter.
+const PARTICLE_COUNT_DESKTOP = 35
+const PARTICLE_COUNT_MOBILE = 18
 const COLORS = ['#dc2626', '#b91c1c', '#f59e0b', '#d97706', '#ef4444', '#fbbf24']
 
 const particles = ref([])
@@ -13,7 +15,9 @@ const particles = ref([])
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  particles.value = Array.from({ length: PARTICLE_COUNT }, (_, i) => {
+  const count = window.matchMedia('(max-width: 768px)').matches ? PARTICLE_COUNT_MOBILE : PARTICLE_COUNT_DESKTOP
+
+  particles.value = Array.from({ length: count }, (_, i) => {
     const size = Math.random() * 2 + 1
     const color = COLORS[i % COLORS.length]
     const drift = (Math.random() - 0.5) * 120
@@ -46,12 +50,13 @@ onMounted(() => {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  contain: strict;
 }
 
 .particle {
   position: absolute;
   border-radius: 50%;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 @keyframes particle-float-right {
