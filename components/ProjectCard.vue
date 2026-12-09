@@ -22,20 +22,23 @@
       </h2>
       <p>{{ project.shortDescription }}</p>
 
-      <ul class="project-tech" aria-label="Technologies">
-        <li v-for="tech in project.technologies" :key="tech" class="tech-tag">{{ tech }}</li>
-      </ul>
+      <!-- Pinned to the bottom of the card, whatever the description length -->
+      <div class="project-card-footer">
+        <ul class="project-tech" aria-label="Technologies">
+          <li v-for="tech in project.technologies" :key="tech" class="tech-tag">{{ tech }}</li>
+        </ul>
 
-      <a
-        v-if="project.url"
-        :href="project.url"
-        class="visit-link project-card-visit"
-        target="_blank"
-        rel="noopener"
-      >
-        Visit {{ hostname }}
-        <ExternalLinkIcon />
-      </a>
+        <a
+          v-if="project.url"
+          :href="project.url"
+          class="visit-link project-card-visit"
+          target="_blank"
+          rel="noopener"
+        >
+          Visit {{ hostname }}
+          <ExternalLinkIcon />
+        </a>
+      </div>
     </div>
   </article>
 </template>

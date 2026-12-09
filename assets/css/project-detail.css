@@ -231,7 +231,7 @@
 /* ---------- Screenshots ---------- */
 .screenshot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 1.25rem;
   margin-top: 1rem;
 }
@@ -247,6 +247,7 @@
 .screenshot img {
   display: block;
   width: 100%;
+  height: auto; /* the height attribute would otherwise override the aspect ratio */
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
@@ -261,7 +262,7 @@
 /* ---------- Feature cards ---------- */
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 1.25rem;
   margin-top: 1rem;
 }

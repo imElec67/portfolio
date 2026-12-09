@@ -61,42 +61,46 @@ export const projects = [
   {
     id: 'proxcop',
     metaDescription:
-      'Landing page for a private sneaker alert community: real-time stock alerts, release guides and marketplace monitoring. Vue 3, Vite SSG, Cloudflare.',
-    related: ['pokecop', 'monitors'],
+      'Website of Proxcop, a private French-speaking sneaker resale community: real-time drop alerts, market advice, guides, member successes and reviews.',
+    related: ['pokecop', 'monitor-manager'],
     title: 'Proxcop.com',
     initials: 'PR',
     year: '2024',
     url: 'https://proxcop.com',
-    technologies: ['Vue.js'],
+    technologies: ['Vue.js', 'Cloudflare'],
     shortDescription:
-      'Showcase website for a private sneakers automation community — real-time stock alerts, release guides, marketplace monitoring, and market analysis.',
+      'Website of a private sneaker resale community: it presents the alerts, market advice and guides, proves results with member successes and reviews, and leads visitors to subscribe.',
     description:
-      'Conversion-focused landing page for a private sneakers automation Discord community. The site covers all alert types (Nike, Adidas, SNKRS, Foot Locker), marketplace automation (Vinted, Leboncoin, eBay), in-store drop intel, release calendars, and price-error hunting. Built with Vue 3, Vite SSG, SCSS, and deployed on Cloudflare Workers for sub-50ms global TTFB. Scroll animations run entirely through a custom Intersection Observer composable — no external animation library.',
+      'Proxcop is a private French-speaking community for sneaker resellers. I designed and built its website, the first thing a future member sees: it explains the offer clearly, shows real member successes and reviews, and leads the visitor to subscribe, on desktop and mobile.',
     screenshots: [
-      { file: 'hero.webp', label: 'Hero section — desktop' },
-      { file: 'features.webp', label: 'Features grid' },
-      { file: 'mobile.webp', label: 'Mobile view' }
+      { file: 'features.webp', label: 'What members get' },
+      { file: 'optimise.webp', label: 'Alerts on computer and phone' },
+      { file: 'success.webp', label: 'Member successes' },
+      { file: 'reviews.webp', label: 'Member reviews' },
+      { file: 'mobile.webp', label: 'Mobile version' }
     ]
   },
   {
     id: 'pokecop',
     metaDescription:
-      'Landing page for a Pokémon TCG alert community: instant restock alerts, marketplace deals and in-store drop intel. Vue 3, Vite SSG, Cloudflare.',
-    related: ['proxcop', 'monitors'],
+      'Pokecop, a French Pokémon and TCG collectors community: showcase site, TCG news blog, invitations page and the team back office, all built by me.',
+    related: ['proxcop', 'monitor-manager'],
     title: 'Pokecop.com',
     initials: 'PO',
     year: '2024',
     url: 'https://pokecop.com',
-    technologies: ['Vue.js'],
+    technologies: ['Nuxt', 'Node.js', 'MongoDB', 'Cloudflare'],
     shortDescription:
-      'Landing page for a Pokémon TCG alert community — instant restock notifications, marketplace deal hunting, in-store drop intel, and market analysis.',
+      'Complete web presence of a Pokémon and TCG collectors community: showcase site, news blog, invitations page and a back office where the team publishes on its own.',
     description:
-      'Showcase site for a private Pokémon TCG and collectibles automation Discord community — tagline "WE BIP, YOU COP". The site covers instant alerts for TCG booster boxes and One Piece packs, marketplace automation on Vinted and Leboncoin, in-store drop information, LEGO and Funko coverage, price-error hunting, and market analysis. Member reviews are loaded from a JSON file. Built with Vue 3, Vite SSG, SCSS, and deployed on Cloudflare Workers. Below-the-fold sections lazy-load via defineAsyncComponent + Suspense. All animations use a custom composable built on Intersection Observer.',
+      'Pokecop is a French members-only community for Pokémon and trading card game collectors — "WE BIP, YOU COP". I built its entire web presence: the showcase site that turns visitors into subscribers, a TCG news blog found on Google, a page listing every product sold on invitation, and the private back office the team uses to publish without a developer.',
     screenshots: [
-      { file: 'hero.webp', label: 'Hero — "WE BIP, YOU COP"' },
-      { file: 'features.webp', label: '8-feature grid' },
-      { file: 'reviews.webp', label: 'Member reviews carousel' },
-      { file: 'mobile.webp', label: 'Mobile view' }
+      { file: 'features.webp', label: 'What the community offers' },
+      { file: 'reviews.webp', label: 'Member reviews' },
+      { file: 'blog.webp', label: 'TCG news blog' },
+      { file: 'article.webp', label: 'Blog article' },
+      { file: 'invitations.webp', label: 'Products sold on invitation' },
+      { file: 'mobile.webp', label: 'Mobile version' }
     ]
   },
   {
@@ -122,7 +126,7 @@ export const projects = [
   {
     id: 'monitor-manager',
     metaDescription:
-      'Admin panel for the Proxcop and Pokecop monitoring fleet: websites, products and Discord webhooks, with Discord OAuth. Vue 3, Node.js, MongoDB.',
+      'Private control room for the Proxcop and Pokecop monitors: choose what to watch, follow findings in a live feed and check that every monitor runs.',
     related: ['monitors', 'pokecop'],
     title: 'MonitorManager',
     initials: 'MM',
@@ -130,14 +134,14 @@ export const projects = [
     url: '',
     technologies: ['Vue.js', 'Node.js', 'MongoDB'],
     shortDescription:
-      'Admin control plane for the Proxcop and Pokecop monitoring ecosystems — manage websites, products, and Discord webhook targets with Discord OAuth authentication.',
+      'Private control room for the team behind the Proxcop and Pokecop alerts: choose which shops and products to watch, follow findings live and see at a glance that every monitor is running.',
     description:
-      'Administrative dashboard for Proxcop and Pokecop staff to configure the monitoring infrastructure. Follows a clear hierarchy: Websites → Products → Webhooks. Staff define which sites to monitor, configure each product (URL, keywords, variants), and assign Discord webhook destinations per product. Access is gated to Discord guild members via OAuth — no separate user system needed. Every CRUD operation fires an audit webhook to an admin Discord channel. Real-time updates between the dashboard and monitor processes run over Socket.io. Built with Vue 3, Ant Design Vue 4, Node.js, Express 5, and MongoDB.',
+      'Behind the Proxcop and Pokecop alerts, a fleet of monitors watches online shops day and night. MonitorManager is the private dashboard I built for the team that runs them: they choose what gets watched, follow every finding in a live feed and see at a glance whether each monitor is running, without needing a developer.',
     screenshots: [
-      { file: 'login.webp', label: 'Login — Discord OAuth screen' },
-      { file: 'products.webp', label: 'Dashboard — products table' },
-      { file: 'create-product.webp', label: 'Create product modal' },
-      { file: 'websites.webp', label: 'Website management sidebar' }
+      { file: 'login.webp', label: 'Sign-in with Discord' },
+      { file: 'keywords.webp', label: 'Websites and keywords to watch' },
+      { file: 'feed.webp', label: 'Live feed of findings' },
+      { file: 'create-product.webp', label: 'Adding a product to watch' }
     ]
   }
 ]
