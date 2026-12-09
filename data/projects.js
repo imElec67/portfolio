@@ -105,21 +105,21 @@ export const projects = [
   {
     id: 'monitors',
     metaDescription:
-      'Go, Python and Node.js monitoring fleet that watches Shopify stores, sitemaps and brand sites for stock drops and alerts Discord in seconds.',
+      'Monitors watching sneaker shops, the Goofish marketplace and Chrome Hearts day and night, sending a Discord alert the moment a deal appears.',
     related: ['monitor-manager', 'proxcop'],
     title: 'Monitors',
     initials: 'MO',
     year: '2024',
     url: '',
-    technologies: ['Go', 'Python', 'Node.js'],
+    technologies: ['Go', 'Python'],
     shortDescription:
-      'Multi-language scraping fleet (Go, Python, Node.js) that monitors Shopify stores, sitemaps, and brand websites for stock drops — notifying thousands of members via Discord in seconds.',
+      'Programs that watch sneaker shops, a Chinese second-hand marketplace and luxury brand sites day and night, and send a Discord alert the moment a restock or a deal appears.',
     description:
-      'A suite of purpose-built web scrapers powering the Proxcop and Pokecop alert networks. Each monitor runs an independent fetch → diff → notify → persist loop tailored to its target site. Go monitors handle Shopify products.json polling (detecting new products, new variants, and restocks) and sitemap monitoring (Chrome Hearts). Python handles JS-rendered targets requiring browser emulation and fingerprint bypass. Node.js integrates with platform APIs. All monitors use exponential backoff, disk-persisted state to prevent duplicate notifications, heartbeat pings for liveness verification, and PM2 for production process management.',
+      'In the sneaker and collectibles world, the best deals last minutes. I wrote monitors that each watch a shop or marketplace day and night and alert Discord the moment a new product, restock or underpriced listing appears. They power the Proxcop and Pokecop alerts, and the team controls them from MonitorManager.',
     screenshots: [
-      { file: 'discord-drop.webp', label: 'Discord notification — new drop' },
-      { file: 'discord-restock.webp', label: 'Discord notification — restock' },
-      { file: 'pm2.webp', label: 'PM2 process list — production' }
+      { file: 'discord-drop.webp', label: 'Discord alert for a new product' },
+      { file: 'discord-restock.webp', label: 'Discord alert for a restock' },
+      { file: 'discord-listing.webp', label: 'Discord alert for a marketplace listing' }
     ]
   },
   {
