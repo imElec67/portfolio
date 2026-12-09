@@ -38,7 +38,7 @@ export const projects = [
   {
     id: 'affluence-website',
     metaDescription:
-      'Self-hosted WooCommerce store for Affluence Store: 4 shipping carriers, 3 payment gateways, PDF invoices, FR/EN and live sync with the dashboard.',
+      'Online store of Affluence, the Strasbourg sneaker and streetwear shop I co-founded: authenticated pieces, worldwide delivery, FR/EN, synced stock.',
     related: ['affluence-dashboard'],
     title: 'Affluence Website',
     initials: 'AW',
@@ -46,16 +46,15 @@ export const projects = [
     url: 'https://affluencestore.fr',
     technologies: ['WordPress', 'WooCommerce', 'PHP'],
     shortDescription:
-      'Self-hosted WordPress WooCommerce store on a LEMP VPS — multi-carrier shipping, 3 payment gateways, PDF invoices, multilingual FR/EN, and live sync with the Affluence Dashboard.',
+      'Online store of Affluence, the sneaker and streetwear shop I co-founded in Strasbourg: authenticated pieces, easy payment, worldwide delivery and stock shared with the physical store.',
     description:
-      'The customer-facing e-commerce store for Affluence Store, a French sneaker and streetwear resale shop. Built on WordPress + WooCommerce with the Elessi Theme and Elementor, hosted on a self-managed LEMP VPS with LiteSpeed Cache for full-page and object caching. Integrates Colissimo, Mondial Relay, InPost, and Chronopost for multi-carrier checkout, with Stripe, PayPal, and WooPayments for payment processing. PDF invoices generate automatically via the WooCommerce PDF Invoices & Packing Slips plugin. TranslatePress handles FR/EN localisation. Inventory and orders sync bidirectionally with the Affluence Dashboard over the WooCommerce REST API.',
+      'Affluence is the sneaker and streetwear store I co-founded in Strasbourg. I built and run its online store: customers anywhere in the world browse the same authenticated selection as in the shop, pay the way they like, follow their delivery, and the stock stays in sync with the counter through our in-house dashboard.',
     screenshots: [
-      { file: 'homepage.webp', label: 'Homepage hero slider' },
-      { file: 'shop.webp', label: 'Product catalogue / shop page' },
-      { file: 'product.webp', label: 'Product detail page' },
-      { file: 'checkout.webp', label: 'Checkout — shipping selection' },
-      { file: 'invoice.webp', label: 'PDF invoice example' },
-      { file: 'mobile.webp', label: 'Mobile view' }
+      { file: 'homepage.webp', label: 'Home page during a seasonal campaign' },
+      { file: 'new-arrivals.webp', label: 'New arrivals and favourites' },
+      { file: 'product.webp', label: 'Product page' },
+      { file: 'about.webp', label: 'About the store' },
+      { file: 'mobile.webp', label: 'Mobile version' }
     ]
   },
   {
