@@ -28,11 +28,14 @@ export const projects = [
       'At Affluence, our Strasbourg sneaker store, much of the stock belongs to customers who leave their pairs with us on consignment. I built the software the shop runs on: it follows every pair from arrival to payout, handles sales and the till at the counter, keeps the online store in sync and gives each depositor a space to follow their sales.',
     screenshots: [
       { file: 'login.webp', label: 'Sign-in for the team and depositors' },
-      { file: 'home.webp', label: 'Depositor space: pairs and earnings' },
-      { file: 'stock.webp', label: 'Stock by model and size' },
-      { file: 'sale.webp', label: 'Selling at the counter' },
+      { file: 'home.webp', label: 'Depositor space: items and earnings' },
+      { file: 'stock.webp', label: 'The whole shop stock, with filters' },
       { file: 'walls.webp', label: 'Shop walls layout' },
-      { file: 'stats.webp', label: 'Sales statistics' }
+      { file: 'stats.webp', label: 'Yearly sales and margin' },
+      { file: 'stockx.webp', label: 'Prices compared with the resale market' },
+      { file: 'rotation.webp', label: 'Duplicates and pairs to bring back to the shop' },
+      { file: 'verified.webp', label: 'Certificates of authenticity' },
+      { file: 'scout.webp', label: 'Finding a product from its barcode' }
     ]
   },
   {
