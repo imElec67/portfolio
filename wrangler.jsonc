@@ -5,8 +5,13 @@
   "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
-  // Keep the variables set in the dashboard: without this, each deploy would remove them.
-  "keep_vars": true,
+  // Plain (non-secret) settings of the contact form. The secrets
+  // (TURNSTILE_SECRET_KEY, CF_EMAIL_API_TOKEN) stay in the dashboard only.
+  "vars": {
+    "CF_ACCOUNT_ID": "360dd2849ce3cfc35cf19443d4cc6ef8",
+    "CONTACT_FROM": "contact@mariusledig.com",
+    "CONTACT_TO": "marius.ledig@gmail.com"
+  },
   "assets": {
     // Output of `npm run generate`
     "directory": "./dist",
