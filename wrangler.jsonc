@@ -5,6 +5,8 @@
   "main": "./worker/index.js",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
+  // Keep the variables set in the dashboard: without this, each deploy would remove them.
+  "keep_vars": true,
   "assets": {
     // Output of `npm run generate`
     "directory": "./dist",
