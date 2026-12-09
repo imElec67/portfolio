@@ -3,13 +3,15 @@
  *
  * 1. Validates the form fields
  * 2. Verifies the Cloudflare Turnstile token (captcha)
- * 3. Sends the message by email through Resend
+ * 3. Sends the message by email through Cloudflare Email Service (REST API)
  *
  * Environment variables (Cloudflare Pages > Settings > Variables and Secrets):
- *   TURNSTILE_SECRET_KEY  (secret)   Turnstile secret key
- *   RESEND_API_KEY        (secret)   Resend API key
- *   CONTACT_TO                       address that receives the messages
- *   CONTACT_FROM          (optional) sender, defaults to "Portfolio <onboarding@resend.dev>"
+ *   TURNSTILE_SECRET_KEY   (secret)  Turnstile secret key
+ *   CF_EMAIL_API_TOKEN     (secret)  Cloudflare API token allowed to send emails
+ *   CF_ACCOUNT_ID                    Cloudflare account ID
+ *   CONTACT_TO                       address that receives the messages (a verified destination address:
+ *                                    sending to it is free on every Cloudflare plan)
+ *   CONTACT_FROM                     sender on a domain onboarded in Email Service, e.g. contact@your-domain
  */
 
 const LIMITS = { name: 100, email: 200, subject: 150, message: 5000 }
@@ -20,6 +22,9 @@ const json = (body, status = 200) =>
     status,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
   })
+
+const escapeHtml = (value) =>
+  value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 const clean = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 
@@ -38,7 +43,8 @@ async function verifyTurnstile(token, secret, ip) {
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.TURNSTILE_SECRET_KEY || !env.RESEND_API_KEY || !env.CONTACT_TO) {
+  const configured = ['TURNSTILE_SECRET_KEY', 'CF_EMAIL_API_TOKEN', 'CF_ACCOUNT_ID', 'CONTACT_TO', 'CONTACT_FROM']
+  if (configured.some((key) => !env[key])) {
     return json({ ok: false, error: 'The contact form is not configured yet.' }, 503)
   }
 
@@ -70,23 +76,32 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'Captcha verification failed, please try again.' }, 403)
   }
 
-  const res = await fetch('https://api.resend.com/emails', {
+  const text = `New message from the portfolio contact form\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}\n`
+  const html =
+    `<p>New message from the portfolio contact form</p>` +
+    `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}<br>` +
+    `<strong>Subject:</strong> ${escapeHtml(subject)}</p>` +
+    `<p style="white-space:pre-wrap">${escapeHtml(message)}</p>`
+
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      Authorization: `Bearer ${env.CF_EMAIL_API_TOKEN}`,
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      from: env.CONTACT_FROM || 'Portfolio <onboarding@resend.dev>',
-      to: [env.CONTACT_TO],
-      reply_to: [email],
+      to: env.CONTACT_TO,
+      from: { address: env.CONTACT_FROM, name: 'Portfolio' },
+      reply_to: email,
       subject: `[Portfolio] ${subject}`,
-      text: `New message from the portfolio contact form\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}\n`
+      text,
+      html
     })
   })
 
-  if (!res.ok) {
-    console.error('Resend error', res.status, await res.text())
+  const result = await res.json().catch(() => null)
+  if (!res.ok || !result?.success) {
+    console.error('Cloudflare Email Service error', res.status, JSON.stringify(result?.errors ?? result))
     return json({ ok: false, error: 'The message could not be sent. Please email me directly.' }, 502)
   }
 

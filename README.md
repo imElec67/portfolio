@@ -9,7 +9,7 @@ Nuxt and hosted on Cloudflare Pages.
 - **Nuxt 4.7** (Vue 3.5, Vite 8 bundled by Nuxt), plain JavaScript, plain CSS (no framework)
 - **Static generation** (`nuxt generate`, preset `cloudflare-pages-static`) — every page is pre-rendered HTML
 - **Cloudflare Pages Function** for the contact form (`functions/api/contact.js`)
-- **Cloudflare Turnstile** (captcha) + **Resend** (email delivery)
+- **Cloudflare Turnstile** (captcha) + **Cloudflare Email Service** (email delivery)
 
 ## Getting started
 
@@ -77,28 +77,36 @@ Export screenshots as WebP (quality ~80) to keep pages light.
 
 ## Contact form setup (Cloudflare)
 
-The form posts to `/api/contact`, which checks the Turnstile captcha and sends the message with Resend.
+The form posts to `/api/contact`, which checks the Turnstile captcha and sends the message through
+Cloudflare Email Service. Sending to a **verified destination address** of your account is free on every
+Cloudflare plan (Workers Free included), which is exactly the contact-form case.
+
+Prerequisite: the domain is on Cloudflare.
 
 1. **Turnstile** — Cloudflare dashboard → Turnstile → *Add widget* with your domain. You get a site key and a secret key.
-2. **Resend** — create an account at resend.com and an API key. Without a verified domain, Resend only
-   delivers to the address of the Resend account itself, sent from `onboarding@resend.dev`; verify your
-   domain to use your own sender address.
-3. **Cloudflare Pages** → your project → *Settings* → *Variables and Secrets*:
+2. **Email Service** — Cloudflare dashboard → Email Service:
+   - onboard your domain as a **sending domain** (Cloudflare adds the DNS records);
+   - add the address that will receive the messages as a **destination address** and click the confirmation link it receives.
+3. **API token** — *My Profile → API Tokens → Create Token*, custom token with the **email sending** permission
+   on your account. Note your **Account ID** (shown on the account home page).
+4. **Cloudflare Pages** → your project → *Settings* → *Variables and Secrets*:
 
 | Variable | Type | Value |
 |---|---|---|
 | `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | build variable | Turnstile site key |
 | `NUXT_PUBLIC_SITE_URL` | build variable | `https://your-domain` (no trailing slash) |
 | `TURNSTILE_SECRET_KEY` | secret | Turnstile secret key |
-| `RESEND_API_KEY` | secret | Resend API key |
-| `CONTACT_TO` | variable | address that receives the messages |
-| `CONTACT_FROM` | variable (optional) | e.g. `Portfolio <contact@your-domain>` once the domain is verified |
+| `CF_EMAIL_API_TOKEN` | secret | API token with the email sending permission |
+| `CF_ACCOUNT_ID` | variable | Cloudflare account ID |
+| `CONTACT_TO` | variable | the verified destination address that receives the messages |
+| `CONTACT_FROM` | variable | sender on the onboarded domain, e.g. `contact@your-domain` |
 
-Locally, the Turnstile **test** site key is used (it always passes). To test the function end to end:
+Redeploy after adding variables. Locally, the Turnstile **test** site key is used (it always passes).
+To test the function end to end:
 
 ```bash
 npm run generate
-npx wrangler pages dev dist --binding TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA --binding RESEND_API_KEY=re_xxx --binding CONTACT_TO=you@example.com
+npx wrangler pages dev dist --binding TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA --binding CF_EMAIL_API_TOKEN=xxx --binding CF_ACCOUNT_ID=xxx --binding CONTACT_TO=you@example.com --binding CONTACT_FROM=contact@your-domain
 ```
 
 ## SEO & AI crawlers
