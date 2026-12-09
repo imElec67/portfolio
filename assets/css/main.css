@@ -628,6 +628,8 @@ section {
 }
 
 .project-card-title {
+  /* Static, not relative like every h2: the link's ::after must stretch over the whole card */
+  position: static;
   display: block;
   margin-bottom: 0.75rem;
   font-size: clamp(1.25rem, 3vw, 1.5rem);

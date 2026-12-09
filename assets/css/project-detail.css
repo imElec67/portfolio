@@ -67,7 +67,6 @@
   font-size: 1.2rem;
   color: var(--text-secondary);
   line-height: 1.8;
-  max-width: 800px;
 }
 
 .project-meta {
@@ -199,7 +198,6 @@
   color: var(--text-secondary);
   line-height: 1.8;
   margin-bottom: 1rem;
-  max-width: 70ch;
 }
 
 .detail-section strong {
