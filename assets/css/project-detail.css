@@ -55,18 +55,13 @@
   object-fit: cover;
 }
 
-.project-hero-monogram {
+.project-hero-icon {
   position: relative;
   z-index: 1;
-  font-family: 'Bungee', sans-serif;
-  font-size: clamp(5rem, 16vw, 10rem);
-  letter-spacing: 8px;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 40px rgba(220, 38, 38, 0.45));
-  user-select: none;
+  width: clamp(96px, 14vw, 140px);
+  height: auto;
+  border-radius: 24%;
+  box-shadow: 6px 6px 0 rgba(220, 38, 38, 0.35), 0 0 60px rgba(220, 38, 38, 0.3);
 }
 
 .project-header {
@@ -147,9 +142,12 @@
   transform: translateY(-3px);
 }
 
-.project-related-card .feature-icon {
+.project-related-icon {
   flex-shrink: 0;
-  margin-bottom: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
 }
 
 .project-related-name {
@@ -376,6 +374,11 @@
   .screenshot-open img { transition: none; }
 }
 
+/* Screenshot placed inside the article text */
+.inline-figure {
+  margin: 1.75rem 0 0.5rem;
+}
+
 .screenshot figcaption {
   padding: 0.6rem 0.9rem;
   font-size: 0.8rem;
@@ -404,7 +407,7 @@
   transform: translateY(-3px);
 }
 
-/* Initials badge, same visual language as the project card monogram */
+/* Icon tile at the top of each feature card */
 .feature-icon {
   display: inline-flex;
   align-items: center;
@@ -415,11 +418,7 @@
   border: 1px solid var(--border-color);
   background: linear-gradient(135deg, #1a0a0a 0%, #2d1010 100%);
   box-shadow: 3px 3px 0 0 rgba(220, 38, 38, 0.35);
-  font-family: 'Bungee', sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 1px;
   color: var(--secondary-color);
-  user-select: none;
 }
 
 .feature-card p {

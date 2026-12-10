@@ -18,7 +18,6 @@ export const projects = [
       'In-house software running Affluence, a Strasbourg sneaker store: consignment, counter sales, till, stock, website sync and depositor accounts.',
     related: ['affluence-website'],
     title: 'Affluence Dashboard',
-    initials: 'AD',
     year: '2024',
     url: '',
     technologies: ['Vue.js', 'Node.js', 'Express.js', 'MongoDB'],
@@ -44,7 +43,6 @@ export const projects = [
       'Online store of Affluence, the Strasbourg sneaker and streetwear shop I co-founded: authenticated pieces, worldwide delivery, FR/EN, synced stock.',
     related: ['affluence-dashboard'],
     title: 'Affluence Website',
-    initials: 'AW',
     year: '2024',
     url: 'https://affluencestore.fr',
     technologies: ['WordPress', 'WooCommerce', 'PHP'],
@@ -66,7 +64,6 @@ export const projects = [
       'Website of Proxcop, a private French-speaking sneaker resale community: real-time drop alerts, market advice, guides, member successes and reviews.',
     related: ['pokecop', 'monitor-manager'],
     title: 'Proxcop.com',
-    initials: 'PR',
     year: '2024',
     url: 'https://proxcop.com',
     technologies: ['Vue.js', 'Cloudflare'],
@@ -88,7 +85,6 @@ export const projects = [
       'Pokecop, a French Pokémon and TCG collectors community: showcase site, TCG news blog, invitations page and the team back office, all built by me.',
     related: ['proxcop', 'monitor-manager'],
     title: 'Pokecop.com',
-    initials: 'PO',
     year: '2024',
     url: 'https://pokecop.com',
     technologies: ['Nuxt', 'Node.js', 'MongoDB', 'Cloudflare'],
@@ -108,25 +104,21 @@ export const projects = [
   {
     id: 'monitors',
     metaDescription:
-      'Monitors watching sneaker shops, the Goofish marketplace and Chrome Hearts day and night, sending a Discord alert the moment a deal appears.',
-    related: ['monitor-manager', 'proxcop'],
+      'Monitors watching online shops and marketplaces day and night: Discord alerts for restocks and a live feed of new listings, run by a non-technical team.',
+    related: ['monitor-manager'],
     title: 'Monitors',
-    initials: 'MO',
     year: '2024',
     url: '',
     technologies: ['Go', 'Python'],
     shortDescription:
-      'Programs that watch sneaker shops, a Chinese second-hand marketplace and luxury brand sites day and night, and send a Discord alert the moment a restock or a deal appears.',
+      'Programs that watch online shops and second-hand marketplaces day and night, and report every restock or good deal the moment it appears.',
     description:
-      'In the sneaker and collectibles world, the best deals last minutes. I wrote monitors that each watch a shop or marketplace day and night and alert Discord the moment a new product, restock or underpriced listing appears. They power the Proxcop and Pokecop alerts, and the team controls them from MonitorManager.',
+      'In the sneaker and collectibles world, the best deals last minutes. I built monitors that watch online shops and marketplaces day and night and report every new product, restock or underpriced listing the moment it appears.',
     screenshots: [
-      { file: 'architecture.webp', label: 'How the monitors fit together' },
-      { file: 'loop.webp', label: 'What a monitor does, every few seconds' },
-      { file: 'code.webp', label: 'Excerpt of the Shopify monitor' },
-      { file: 'terminal.webp', label: 'Automated tests of the Shopify monitor' },
-      { file: 'discord-drop.webp', label: 'Discord alert for a new product' },
-      { file: 'discord-restock.webp', label: 'Discord alert for a restock' },
-      { file: 'discord-listing.webp', label: 'Discord alert for a marketplace listing' }
+      { file: 'architecture.webp', label: 'How the monitors fit together', inline: true },
+      { file: 'terminal.webp', label: 'Automated tests: every case is checked before going live', inline: true },
+      { file: 'code.webp', label: 'Spotting a new size, a restock or a sell-out', inline: true },
+      { file: 'loop.webp', label: 'What a monitor does, every few seconds', inline: true }
     ]
   },
   {
@@ -135,7 +127,6 @@ export const projects = [
       'Private control room for the Proxcop and Pokecop monitors: choose what to watch, follow findings in a live feed and check that every monitor runs.',
     related: ['monitors', 'pokecop'],
     title: 'MonitorManager',
-    initials: 'MM',
     year: '2024',
     url: '',
     technologies: ['Vue.js', 'Node.js', 'MongoDB'],

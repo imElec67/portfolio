@@ -30,32 +30,32 @@
       <h2>What I built</h2>
       <div class="feature-grid">
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">SW</span>
+          <FeatureIcon name="layout-template" />
           <h3 class="card-title">Showcase website</h3>
           <p>A landing page that explains the service — instant alerts, marketplace deals, in-store drops, collectibles beyond cards — backed by real member wins, reviews and a FAQ, with a single call to subscribe.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">BL</span>
+          <FeatureIcon name="newspaper" />
           <h3 class="card-title">TCG news blog</h3>
           <p>Release dates, prices, leaks and guides for Pokémon, One Piece, Lorcana, Naruto, Yu-Gi-Oh! and more, filterable by game and topic, with a page for each author.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">IN</span>
+          <FeatureIcon name="ticket" />
           <h3 class="card-title">Invitations page</h3>
           <p>Every product currently sold on invitation, gathered in one place and sorted retailer by retailer, so members open the right link in one click.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">BO</span>
+          <FeatureIcon name="layout-dashboard" />
           <h3 class="card-title">Team back office</h3>
           <p>A private space where the team writes and publishes articles with images, manages authors and keeps the invitation lists up to date — publishing updates the public site automatically.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">SE</span>
+          <FeatureIcon name="search" />
           <h3 class="card-title">Built to be found</h3>
           <p>Every page is ready for search engines and social sharing, new articles are submitted to Google News, and old links keep working when an article is renamed.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">MO</span>
+          <FeatureIcon name="smartphone" />
           <h3 class="card-title">Mobile first</h3>
           <p>Most collectors read alerts on their phone: the whole site, including the back office, is designed for small screens first.</p>
         </div>

@@ -29,32 +29,32 @@
       <h2>What the site presents</h2>
       <div class="feature-grid">
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">RA</span>
+          <FeatureIcon name="bell-ring" />
           <h3 class="card-title">Real-time alerts</h3>
           <p>Members are told first when sneakers drop or restock online, so they can buy before stock runs out.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">RR</span>
+          <FeatureIcon name="layers" />
           <h3 class="card-title">Beyond sneakers</h3>
           <p>Pokémon cards, Labubu, LEGO, Funko, Topps: every collectible with resale potential is covered too.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">MA</span>
+          <FeatureIcon name="chart-line" />
           <h3 class="card-title">Market analysis</h3>
           <p>Expert opinions, built on years of experience, on which models are worth buying before they become impossible to find.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">GF</span>
+          <FeatureIcon name="book-open" />
           <h3 class="card-title">Guides and support</h3>
           <p>Learning content for beginners and a team available around the clock to help members make better decisions.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">MS</span>
+          <FeatureIcon name="trophy" />
           <h3 class="card-title">Member successes</h3>
           <p>A gallery of real purchases made by members, the most convincing proof that the service delivers.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">RE</span>
+          <FeatureIcon name="star" />
           <h3 class="card-title">Reviews and FAQ</h3>
           <p>Verified member reviews and answers to the questions every visitor asks before subscribing.</p>
         </div>

@@ -590,18 +590,13 @@ section {
   opacity: 0.6;
 }
 
-.card-monogram {
-  font-family: 'Bungee', sans-serif;
-  font-size: 3.25rem;
-  letter-spacing: 4px;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 0 24px rgba(220, 38, 38, 0.35);
+.card-icon {
   position: relative;
   z-index: 1;
-  user-select: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 rgba(220, 38, 38, 0.35), 0 0 40px rgba(220, 38, 38, 0.25);
 }
 
 .card-year {

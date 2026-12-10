@@ -32,32 +32,32 @@
       <h2>What the store offers</h2>
       <div class="feature-grid">
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">CA</span>
+          <FeatureIcon name="store" />
           <h3 class="card-title">The full catalogue</h3>
           <p>Sneakers, streetwear, accessories and collectibles, sorted by category and filterable by brand, model, size and price, with new arrivals and favourites on the home page.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">PP</span>
+          <FeatureIcon name="tag" />
           <h3 class="card-title">Clear product pages</h3>
           <p>Real photos of each pair, its condition, model reference and available sizes, a size guide and the authenticity guarantee, right next to the buy button.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">PY</span>
+          <FeatureIcon name="credit-card" />
           <h3 class="card-title">Easy payment</h3>
           <p>Bank card, Apple Pay, Google Pay, PayPal and payment in instalments, so no customer leaves for lack of a way to pay.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">DL</span>
+          <FeatureIcon name="truck" />
           <h3 class="card-title">Delivery worldwide</h3>
           <p>Several carriers to choose from at checkout, shipping in France and abroad, and order tracking once the parcel has left.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">CS</span>
+          <FeatureIcon name="user-round" />
           <h3 class="card-title">Customer area</h3>
           <p>Customers keep their orders, addresses, invoices and wishlist in their account; an invoice is sent automatically with every order.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">FR</span>
+          <FeatureIcon name="languages" />
           <h3 class="card-title">French and English</h3>
           <p>The whole store, from product pages to checkout, is available in both languages for our international customers.</p>
         </div>

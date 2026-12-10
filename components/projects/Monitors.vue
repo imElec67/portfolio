@@ -5,47 +5,86 @@
       <h2>The project</h2>
       <p>
         In the sneaker and collectibles world, the best deals last minutes: a restock sells out, an
-        underpriced listing is gone. The monitors are the programs I wrote to never miss them. Each
-        one watches a specific shop or marketplace day and night and sends an alert to Discord the
-        moment something interesting appears.
+        underpriced listing is gone. The monitors are programs that watch websites day and night so
+        the team never misses them. The moment something interesting appears, the team knows: a
+        Discord message with everything needed to act, or a new line in a live feed.
       </p>
       <p>
-        They power the alerts behind the <NuxtLink to="/projects/proxcop" class="inline-link">Proxcop</NuxtLink>
-        and <NuxtLink to="/projects/pokecop" class="inline-link">Pokecop</NuxtLink> communities and
-        <NuxtLink to="/projects/affluence-website" class="inline-link">Affluence</NuxtLink>'s own
-        sourcing. What each one watches is set by the team in
-        <NuxtLink to="/projects/monitor-manager" class="inline-link">MonitorManager</NuxtLink>, where
-        their findings also appear live.
+        They watch two kinds of sites, which need two different behaviours. Online shops release
+        new products and restocks now and then, and each one is urgent. Second-hand marketplaces
+        receive new listings every second, far too many to send each one as a notification.
       </p>
+      <ProjectFigure file="architecture.webp" />
     </div>
 
     <div class="detail-section">
       <h2>My role</h2>
+      <p>
+        Before writing any monitor, I built the structure they all share, so that every new site to
+        watch starts from something solid:
+      </p>
       <ul class="resume-list">
-        <li>Chose which shops and marketplaces were worth watching, from a reseller's point of view</li>
-        <li>Wrote each monitor, tailored to how its target site works</li>
-        <li>Designed the Discord alerts so a member can decide to buy in a second</li>
-        <li>Run them around the clock and fix them when a site changes</li>
+        <li>Monitors that never crash: when a site slows down or blocks them, they wait and try again, and they pick up where they left off after a restart</li>
+        <li>Information a team of non-developers can use right away: clear Discord messages with the photo, price, sizes and a direct link</li>
+        <li>Monitors anyone can manage: which sites, keywords and price limits to watch is set in a simple website, without touching the code</li>
+        <li>Requests made to be as fast as possible while staying unnoticed by the sites being watched</li>
       </ul>
+      <p>
+        On that base, I then wrote one monitor for each site my team needed, and I keep them
+        running when a site changes.
+      </p>
+      <ProjectFigure file="terminal.webp" />
     </div>
 
     <div class="detail-section">
       <h2>The monitors</h2>
       <div class="feature-grid">
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">SH</span>
+          <FeatureIcon name="store" />
           <h3 class="card-title">Online shops</h3>
-          <p>Watches sneaker and streetwear shops and alerts on every new product, newly added size and restock, with a direct link to buy.</p>
+          <p>
+            They spot every new product, newly added size and restock. These events are rare and
+            urgent, so each one is sent straight to Discord as a webhook message with all the
+            interesting information: photo, price, available sizes and a link to buy.
+          </p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">GO</span>
-          <h3 class="card-title">Chinese marketplace</h3>
-          <p>Searches Goofish, the large Chinese second-hand marketplace, for the team's keywords and reports each new listing with its price, sizes, condition and whether it was inspected.</p>
+          <FeatureIcon name="layers" />
+          <h3 class="card-title">Marketplaces</h3>
+          <p>
+            They search second-hand marketplaces for the team's keywords. New listings arrive
+            constantly, so instead of a ping every second, they go into a live feed where each one
+            appears the instant it is found, with its price, sizes and condition.
+          </p>
+        </div>
+      </div>
+      <ProjectFigure file="code.webp" />
+    </div>
+
+    <div class="detail-section">
+      <h2>Managed from MonitorManager</h2>
+      <p>
+        The team drives the monitors from
+        <NuxtLink to="/projects/monitor-manager" class="inline-link">MonitorManager</NuxtLink>, a
+        private website I built for them. It gives them two tools:
+      </p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <FeatureIcon name="radio" />
+          <h3 class="card-title">The live feed</h3>
+          <p>
+            New listings show up the instant a monitor finds them, without reloading the page, so
+            the team can react in seconds to a good deal.
+          </p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">CH</span>
-          <h3 class="card-title">Luxury brand drops</h3>
-          <p>Spots new Chrome Hearts products the moment their page appears on the brand's website.</p>
+          <FeatureIcon name="list-filter" />
+          <h3 class="card-title">Keywords and filters</h3>
+          <p>
+            For each product the team is looking for: the keywords to search, a maximum price and
+            other filters. The monitors read this list on every pass, so a change applies within
+            seconds and only the wanted products come through.
+          </p>
         </div>
       </div>
     </div>
@@ -54,28 +93,37 @@
       <h2>How they behave</h2>
       <div class="feature-grid">
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">FA</span>
+          <FeatureIcon name="zap" />
           <h3 class="card-title">Fast</h3>
-          <p>Each site is checked every few seconds, so the alert usually arrives before the item sells out.</p>
+          <p>Each site is checked every few seconds, so the information usually arrives before the item sells out.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">NS</span>
+          <FeatureIcon name="bell-off" />
           <h3 class="card-title">No spam</h3>
-          <p>Every monitor remembers what it has already reported, so members get one alert per real event, even after a restart.</p>
+          <p>
+            Every monitor remembers what it has already reported, even after a restart. And
+            findings can be displayed in MonitorManager instead of being sent as pings, so Discord
+            only rings for what really matters.
+          </p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">RE</span>
+          <FeatureIcon name="shield-check" />
           <h3 class="card-title">Reliable</h3>
-          <p>When a site slows down or blocks them, they back off and try again instead of crashing, and report that they are alive to MonitorManager.</p>
+          <p>
+            When a site slows down or blocks them, they back off and try again instead of crashing.
+            They also send a regular heartbeat to MonitorManager, so the team sees at once if one stops.
+          </p>
         </div>
       </div>
+      <ProjectFigure file="loop.webp" />
     </div>
 
     <div class="detail-section">
       <h2>Highlights</h2>
       <ul class="resume-list">
-        <li>The engine behind two paid alert communities and a physical store's sourcing</li>
-        <li>New shops and keywords are added by the team, without touching the code</li>
+        <li>Used every day by a team with no developer background</li>
+        <li>Sites, keywords and prices changed by the team, without touching the code</li>
+        <li>Two ways to report, fitted to each kind of site: instant alerts or a live feed</li>
         <li>Built and tested to keep running unattended, day and night</li>
       </ul>
     </div>

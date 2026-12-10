@@ -1,7 +1,7 @@
 <template>
   <article v-if="project">
     <div class="project-hero">
-      <button v-if="cover" type="button" class="project-hero-open" :aria-label="`Enlarge: ${project.title}`" @click="viewer.open(0)">
+      <button v-if="cover" type="button" class="project-hero-open" :aria-label="`Enlarge: ${project.title}`" @click="openFile('cover.webp')">
         <img
           :src="cover"
           :alt="`${project.title} screenshot`"
@@ -11,7 +11,7 @@
           fetchpriority="high"
         />
       </button>
-      <span v-else class="project-hero-monogram" aria-hidden="true">{{ project.initials }}</span>
+      <img v-else-if="icon" :src="icon" alt="" class="project-hero-icon" width="128" height="128" />
     </div>
 
     <header class="project-header">
@@ -39,9 +39,9 @@
         <div class="project-content">
           <component :is="detailComponent" />
 
-          <div v-if="screenshots.length" class="detail-section">
+          <div v-if="galleryShots.length" class="detail-section">
             <h2>Screenshots</h2>
-            <ScreenshotGallery :shots="screenshots" @open="(i) => viewer.open(i + viewerOffset)" />
+            <ScreenshotGallery :shots="galleryShots" @open="openFile" />
           </div>
         </div>
       </div>
@@ -56,7 +56,7 @@
       <ul class="project-related-list">
         <li v-for="item in related" :key="item.id">
           <NuxtLink :to="`/projects/${item.id}`" class="project-related-card">
-            <span class="feature-icon" aria-hidden="true">{{ item.initials }}</span>
+            <img :src="iconFor(item)" alt="" class="project-related-icon" width="44" height="44" loading="lazy" />
             <span>
               <span class="project-related-name">{{ item.title }}</span>
               <span class="project-related-desc">{{ item.metaDescription }}</span>
@@ -104,12 +104,16 @@ if (!project) {
 
 const detailComponent = detailComponents[project.id]
 const related = project.related.map(findProject).filter(Boolean)
-const { coverFor, screenshotsFor } = useProjectImages()
+const { coverFor, iconFor, screenshotsFor } = useProjectImages()
 const cover = coverFor(project)
+const icon = iconFor(project)
 const screenshots = screenshotsFor(project)
 const viewer = ref(null)
-const viewerOffset = cover ? 1 : 0
 const viewerShots = [...(cover ? [{ file: 'cover.webp', src: cover, label: project.title }] : []), ...screenshots]
+// Screenshots marked inline are placed in the article with <ProjectFigure>; the rest close the page
+const galleryShots = screenshots.filter((shot) => !shot.inline)
+const openFile = (file) => viewer.value.open(viewerShots.findIndex((shot) => shot.file === file))
+provide('projectViewer', { shots: viewerShots, openFile })
 const hostname = project.url ? new URL(project.url).hostname : ''
 
 const path = `/projects/${project.id}`

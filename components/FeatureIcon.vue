@@ -1,0 +1,32 @@
+<template>
+  <span class="feature-icon" aria-hidden="true">
+    <component :is="icons[name]" :size="22" :stroke-width="2" />
+  </span>
+</template>
+
+<script setup>
+// Only the icons listed here end up in the bundle
+import {
+  Activity, BadgeCheck, BellOff, BellRing, BookOpen, Boxes, ChartCandlestick, ChartColumn, ChartLine,
+  CreditCard, EyeOff, Globe, Handshake, HeartPulse, History, Languages, Layers, LayoutDashboard,
+  LayoutTemplate, ListFilter, LogIn, Newspaper, Radio, RefreshCw, ScanBarcode, Search, Server,
+  ShieldCheck, ShoppingBag, Smartphone, Star, Store, Tag, Tags, Ticket, Trophy, Truck, UserRound,
+  Webhook, Zap
+} from '@lucide/vue'
+
+defineProps({
+  name: { type: String, required: true }
+})
+
+const icons = {
+  activity: Activity, 'badge-check': BadgeCheck, 'bell-off': BellOff, 'bell-ring': BellRing,
+  'book-open': BookOpen, boxes: Boxes, 'chart-candlestick': ChartCandlestick, 'chart-column': ChartColumn,
+  'chart-line': ChartLine, 'credit-card': CreditCard, 'eye-off': EyeOff, globe: Globe, handshake: Handshake,
+  'heart-pulse': HeartPulse, history: History, languages: Languages, layers: Layers,
+  'layout-dashboard': LayoutDashboard, 'layout-template': LayoutTemplate, 'list-filter': ListFilter,
+  'log-in': LogIn, newspaper: Newspaper, radio: Radio, 'refresh-cw': RefreshCw, 'scan-barcode': ScanBarcode,
+  search: Search, server: Server, 'shield-check': ShieldCheck, 'shopping-bag': ShoppingBag,
+  smartphone: Smartphone, star: Star, store: Store, tag: Tag, tags: Tags, ticket: Ticket, trophy: Trophy,
+  truck: Truck, 'user-round': UserRound, webhook: Webhook, zap: Zap
+}
+</script>

@@ -31,47 +31,47 @@
       <h2>What it does</h2>
       <div class="feature-grid">
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">CO</span>
+          <FeatureIcon name="handshake" />
           <h3 class="card-title">Consignment, end to end</h3>
           <p>Every pair left by a customer is recorded with its owner and price, followed through sale, return or withdrawal, until the owner is paid.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">DS</span>
+          <FeatureIcon name="user-round" />
           <h3 class="card-title">A space for each depositor</h3>
           <p>Depositors sign in to see their pairs, what has sold and what they are owed, and get an email or a Discord message the moment a pair sells.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">PS</span>
+          <FeatureIcon name="scan-barcode" />
           <h3 class="card-title">Selling at the counter</h3>
           <p>A basket to sell several items at once, receipts printed on the spot, gift cards, and a till whose cash is counted and checked against the sales.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">ST</span>
+          <FeatureIcon name="boxes" />
           <h3 class="card-title">Stock and shop floor</h3>
           <p>The full stock by model and size, the layout of the shop walls with labels to print, and a list of what is missing from the floor or displayed twice.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">WS</span>
+          <FeatureIcon name="refresh-cw" />
           <h3 class="card-title">Synced with the website</h3>
           <p>A pair added, sold or repriced in the shop is updated on affluencestore.fr automatically, so the same pair is never sold twice.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">MP</span>
+          <FeatureIcon name="chart-candlestick" />
           <h3 class="card-title">Market prices</h3>
           <p>Resale market prices next to our own, a barcode scanner to identify a box in seconds, and payout estimates to price every pair right.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">CL</span>
+          <FeatureIcon name="shopping-bag" />
           <h3 class="card-title">Customer orders</h3>
           <p>Pre-orders and purchase requests from customers, with deposits and final payments, so no request gets forgotten.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">VB</span>
+          <FeatureIcon name="badge-check" />
           <h3 class="card-title">Authenticity certificates</h3>
           <p>Each authenticated pair can get a certificate with its photos, which the buyer opens from a personal link on our Verified By site.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">SA</span>
+          <FeatureIcon name="chart-column" />
           <h3 class="card-title">Sales statistics</h3>
           <p>Charts of sales and stock over time, to decide what to buy and what to put on sale.</p>
         </div>

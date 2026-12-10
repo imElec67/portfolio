@@ -11,7 +11,7 @@
         loading="lazy"
         decoding="async"
       />
-      <span v-else class="card-monogram" aria-hidden="true">{{ project.initials }}</span>
+      <img v-else-if="icon" :src="icon" alt="" class="card-icon" width="128" height="128" loading="lazy" />
       <span class="card-year">{{ project.year }}</span>
     </div>
 
@@ -48,7 +48,8 @@ const props = defineProps({
   project: { type: Object, required: true }
 })
 
-const { coverFor } = useProjectImages()
+const { coverFor, iconFor } = useProjectImages()
 const cover = computed(() => coverFor(props.project))
+const icon = computed(() => iconFor(props.project))
 const hostname = computed(() => (props.project.url ? new URL(props.project.url).hostname : ''))
 </script>

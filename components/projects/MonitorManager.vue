@@ -29,32 +29,32 @@
       <h2>What it does</h2>
       <div class="feature-grid">
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">DL</span>
+          <FeatureIcon name="log-in" />
           <h3 class="card-title">Discord sign-in</h3>
           <p>Team members sign in with their Discord account. Only members of the team's Discord server get in: no extra password to manage.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">WS</span>
+          <FeatureIcon name="globe" />
           <h3 class="card-title">Websites to watch</h3>
           <p>The team adds, renames or removes the shops and marketplaces the monitors keep an eye on.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">KW</span>
+          <FeatureIcon name="tags" />
           <h3 class="card-title">Products and keywords</h3>
           <p>For each website, they choose exactly what to look for — product names, keywords, sizes — and where alerts should go.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">LF</span>
+          <FeatureIcon name="radio" />
           <h3 class="card-title">Live feed</h3>
           <p>Every listing the monitors find appears instantly, with its photo, price, sizes and seller rating, filterable by website and keyword.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">ST</span>
+          <FeatureIcon name="heart-pulse" />
           <h3 class="card-title">Health at a glance</h3>
           <p>A coloured light next to each website and keyword shows whether its monitor is running right now, so a breakdown is spotted immediately.</p>
         </div>
         <div class="feature-card">
-          <span class="feature-icon" aria-hidden="true">TR</span>
+          <FeatureIcon name="history" />
           <h3 class="card-title">Change history</h3>
           <p>Every change made in the dashboard is posted to the team's Discord, so everyone knows who changed what.</p>
         </div>
