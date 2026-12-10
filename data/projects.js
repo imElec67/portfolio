@@ -140,6 +140,24 @@ export const projects = [
       { file: 'feed.webp', label: 'Live feed of findings' },
       { file: 'create-product.webp', label: 'Adding a product to watch' }
     ]
+  },
+  {
+    id: 'pitch-it',
+    metaDescription:
+      'Pitch It, an AI presentation coach built by a team of 7 at Epitech: upload a pitch, get feedback on posture, silences and repeated words.',
+    related: ['affluence-dashboard'],
+    title: 'Pitch It',
+    year: '2023',
+    url: '',
+    technologies: ['Vue.js', 'Node.js', 'Python', 'MongoDB'],
+    shortDescription:
+      'An AI presentation coach, built by a team of seven as our Epitech final-year project: record your pitch, and get objective feedback on your body language and your speech.',
+    description:
+      'Pitch It is an AI presentation coach, our Epitech final-year project built by a team of seven. You upload a video or audio recording of your pitch, and it gives objective feedback on your body language and your speech. I built the results pages that turn the AI\'s findings into something a coach reads at a glance.',
+    screenshots: [
+      { file: 'analysis.webp', label: 'How a pitch is analysed', inline: true },
+      { file: 'results.webp', label: 'From the AI\'s raw data to the results page', inline: true }
+    ]
   }
 ]
 

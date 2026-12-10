@@ -8,10 +8,10 @@
 // Only the icons listed here end up in the bundle
 import {
   Activity, BadgeCheck, BellOff, BellRing, BookOpen, Boxes, ChartCandlestick, ChartColumn, ChartLine,
-  CreditCard, EyeOff, Globe, Handshake, HeartPulse, History, Languages, Layers, LayoutDashboard,
-  LayoutTemplate, ListFilter, LogIn, Newspaper, Radio, RefreshCw, ScanBarcode, Search, Server,
-  ShieldCheck, ShoppingBag, Smartphone, Star, Store, Tag, Tags, Ticket, Trophy, Truck, UserRound,
-  Webhook, Zap
+  CreditCard, EyeOff, FileVideo, Globe, Handshake, HeartPulse, History, Languages, Layers, LayoutDashboard,
+  LayoutTemplate, ListFilter, Lock, LogIn, Move, Newspaper, PersonStanding, Radio, RefreshCw, Repeat,
+  ScanBarcode, Search, Server, ShieldCheck, ShoppingBag, Smartphone, Star, Store, Tag, Tags, Ticket,
+  Trophy, Truck, UserRound, Users, VolumeX, Webhook, Zap
 } from '@lucide/vue'
 
 defineProps({
@@ -27,6 +27,8 @@ const icons = {
   'log-in': LogIn, newspaper: Newspaper, radio: Radio, 'refresh-cw': RefreshCw, 'scan-barcode': ScanBarcode,
   search: Search, server: Server, 'shield-check': ShieldCheck, 'shopping-bag': ShoppingBag,
   smartphone: Smartphone, star: Star, store: Store, tag: Tag, tags: Tags, ticket: Ticket, trophy: Trophy,
-  truck: Truck, 'user-round': UserRound, webhook: Webhook, zap: Zap
+  truck: Truck, 'user-round': UserRound, webhook: Webhook, zap: Zap,
+  'file-video': FileVideo, lock: Lock, move: Move, 'person-standing': PersonStanding, repeat: Repeat,
+  users: Users, 'volume-x': VolumeX
 }
 </script>

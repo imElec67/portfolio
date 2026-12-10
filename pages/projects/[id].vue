@@ -81,6 +81,7 @@ import Proxcop from '~/components/projects/Proxcop.vue'
 import Pokecop from '~/components/projects/Pokecop.vue'
 import Monitors from '~/components/projects/Monitors.vue'
 import MonitorManager from '~/components/projects/MonitorManager.vue'
+import PitchIt from '~/components/projects/PitchIt.vue'
 
 const detailComponents = {
   'affluence-dashboard': AffluenceDashboard,
@@ -88,7 +89,8 @@ const detailComponents = {
   proxcop: Proxcop,
   pokecop: Pokecop,
   monitors: Monitors,
-  'monitor-manager': MonitorManager
+  'monitor-manager': MonitorManager,
+  'pitch-it': PitchIt
 }
 
 // Re-create the page when navigating between two projects.

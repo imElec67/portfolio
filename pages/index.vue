@@ -106,14 +106,15 @@
               <strong>{{ step.years }}:</strong> {{ step.text }}
             </p>
 
-            <!-- TODO: replace with the full EIP details (name, team, problem solved, stack, results). -->
             <div class="eip-block">
-              <h4 class="eip-title">EIP — Epitech Innovative Project</h4>
+              <h4 class="eip-title">EIP — Pitch It</h4>
               <p>
-                Epitech's flagship end-of-studies project: a three-year team project, from year 3 to year 5,
-                taking an innovative product from the initial idea to a real launch — market research,
-                prototyping, development, user testing and go-to-market.
+                Epitech's flagship end-of-studies project: a three-year team project, from year 3 to year 5.
+                With a team of seven, we built Pitch It, an AI presentation coach: you upload a recording of
+                your pitch and get objective feedback on your posture, your silences and the words you repeat.
+                I built the results pages that make this feedback readable at a glance.
               </p>
+              <NuxtLink to="/projects/pitch-it" class="inline-link">Discover Pitch It →</NuxtLink>
             </div>
           </div>
         </div>
@@ -373,6 +374,11 @@ onMounted(() => {
 
 .eip-block p {
   margin: 0;
+}
+
+.eip-block .inline-link {
+  display: inline-block;
+  margin-top: 0.75rem;
 }
 
 @keyframes pulse-ring {
