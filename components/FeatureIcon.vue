@@ -8,7 +8,7 @@
 // Only the icons listed here end up in the bundle
 import {
   Activity, BadgeCheck, BellOff, BellRing, BookOpen, Boxes, ChartCandlestick, ChartColumn, ChartLine,
-  CreditCard, EyeOff, FileVideo, Globe, Handshake, HeartPulse, History, Languages, Layers, LayoutDashboard,
+  Cookie, CreditCard, EyeOff, FileVideo, Gauge, Images, MapPin, Phone, SquareSplitHorizontal, Globe, Handshake, HeartPulse, History, Languages, Layers, LayoutDashboard,
   LayoutTemplate, ListFilter, Lock, LogIn, Move, Newspaper, PersonStanding, Radio, RefreshCw, Repeat,
   ScanBarcode, Search, Server, ShieldCheck, ShoppingBag, Smartphone, Star, Store, Tag, Tags, Ticket,
   Trophy, Truck, UserRound, Users, VolumeX, Webhook, Zap
@@ -29,6 +29,7 @@ const icons = {
   smartphone: Smartphone, star: Star, store: Store, tag: Tag, tags: Tags, ticket: Ticket, trophy: Trophy,
   truck: Truck, 'user-round': UserRound, webhook: Webhook, zap: Zap,
   'file-video': FileVideo, lock: Lock, move: Move, 'person-standing': PersonStanding, repeat: Repeat,
-  users: Users, 'volume-x': VolumeX
+  users: Users, 'volume-x': VolumeX, cookie: Cookie, gauge: Gauge, images: Images, 'map-pin': MapPin,
+  phone: Phone, 'square-split-horizontal': SquareSplitHorizontal
 }
 </script>

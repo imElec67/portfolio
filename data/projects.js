@@ -59,6 +59,30 @@ export const projects = [
     ]
   },
   {
+    id: 'plomberie-mrz',
+    metaDescription:
+      'Website of a plumber in Vendenheim and Strasbourg, built to make the phone ring: call button everywhere, before/after photos, Google reviews.',
+    related: ['affluence-website', 'pokecop'],
+    title: 'Plomberie MRZ',
+    year: '2026',
+    url: 'https://plomberie-mrz.fr',
+    technologies: ['Nuxt', 'Tailwind CSS', 'Cloudflare'],
+    shortDescription:
+      'Website of a plumbing and heating company near Strasbourg, built with one goal: make the phone ring. Every page leads to a call, backed by real before/after photos and Google reviews.',
+    description:
+      'PLOMBERIE SANITAIRE MRZ is a plumbing and heating company based in Vendenheim, north of Strasbourg, on call day and night. I designed and built its website with a single goal: make the phone ring. It presents the services, proves the quality of the work with real photos and Google reviews, and puts the phone number one tap away on every page.',
+    screenshots: [
+      { file: 'home.webp', label: 'Home page: the phone number first', inline: true },
+      { file: 'services.webp', label: 'From emergencies to planned work', inline: true },
+      { file: 'service-page.webp', label: 'One page per service', inline: true },
+      { file: 'before-after.webp', label: 'Before and after: drag to compare', inline: true },
+      { file: 'reviews.webp', label: 'Google reviews, refreshed at every update', inline: true },
+      { file: 'zone.webp', label: 'The area covered, on a map', inline: true },
+      { file: 'contact.webp', label: 'Contact: phone first, e-mail for quotes', inline: true },
+      { file: 'mobile.webp', label: 'Mobile version, with the call bar always visible', inline: true }
+    ]
+  },
+  {
     id: 'proxcop',
     metaDescription:
       'Website of Proxcop, a private French-speaking sneaker resale community: real-time drop alerts, market advice, guides, member successes and reviews.',
